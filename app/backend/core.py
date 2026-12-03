@@ -53,6 +53,14 @@ def db():
 def init():
     for p in [DATA / 'library', DATA / 'cache', DATA / 'backups', CONFIG]:
         p.mkdir(parents=True, exist_ok=True)
+    # Recover a previous complete edition if the process stopped between the
+    # two directory renames used to publish a new one.
+    for paper in (DATA/'library').iterdir():
+        if not paper.is_dir():continue
+        for engine in ('llm','pdf2zh'):
+            target=paper/'translations'/engine
+            previous=target.with_name(engine+'.previous')
+            if not target.exists() and (previous/'translated.pdf').is_file():previous.rename(target)
     with db() as c:
         c.executescript('''
         PRAGMA journal_mode=WAL;
@@ -71,8 +79,14 @@ def init():
         CREATE TABLE IF NOT EXISTS chunks(job_id TEXT REFERENCES jobs(id) ON DELETE CASCADE, id TEXT NOT NULL,
           source_page INTEGER NOT NULL, source TEXT NOT NULL, translated TEXT, section TEXT DEFAULT '',
           bbox TEXT NOT NULL, PRIMARY KEY(job_id,id));
+        CREATE TABLE IF NOT EXISTS reading_states(paper_id TEXT REFERENCES papers(id) ON DELETE CASCADE,
+          view_key TEXT NOT NULL, state TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(paper_id,view_key));
         ''')
-        c.execute("UPDATE jobs SET status='paused',error='程序已重启，点击继续可从断点恢复' WHERE status IN ('running','queued')")
+        for job in c.execute("SELECT id,options FROM jobs WHERE status IN ('running','queued')").fetchall():
+            high_fidelity = json.loads(job['options']).get('engine') == 'pdf2zh'
+            c.execute('UPDATE jobs SET status=?,error=? WHERE id=?',
+                      ('failed' if high_fidelity else 'paused',
+                       '程序已重启；PDF2ZH 不支持断点恢复，请重新创建任务' if high_fidelity else '程序已重启，点击继续可从断点恢复', job['id']))
 
 def paper_row(pid, c=None):
     if c is None:
@@ -84,9 +98,17 @@ def paper_row(pid, c=None):
         raise HTTPException(404, '文献不存在')
     result = dict(row)
     result['folder_ids'] = [r[0] for r in c.execute('SELECT folder_id FROM paper_folders WHERE paper_id=?', (pid,))]
-    result['has_translation'] = (folder(pid) / 'translated.pdf').is_file()
+    result['editions'] = []
+    if (folder(pid) / 'translated.pdf').is_file(): result['editions'].append('legacy')
+    for engine in ('llm','pdf2zh'):
+        if (folder(pid)/'translations'/engine/'translated.pdf').is_file(): result['editions'].append(engine)
+    result['has_translation'] = bool(result['editions'])
     job = c.execute('SELECT * FROM jobs WHERE paper_id=? ORDER BY created_at DESC LIMIT 1', (pid,)).fetchone()
     result['job'] = dict(job) if job else None
+    if result['job']:
+        options = json.loads(job['options'])
+        result['job']['engine'] = options.get('engine','llm')
+        result['job']['stage'] = options.get('stage','')
     return result
 
 def sync_meta(pid):
@@ -116,6 +138,12 @@ def settings(secret=False):
     s = json.loads(path.read_text('utf-8')) if path.exists() else {}
     result = {'api_base': s.get('api_base', os.getenv('LM_API_BASE', '')), 'model': s.get('model', os.getenv('LM_MODEL', '')),
               'timeout': s.get('timeout', 90), 'retries': s.get('retries', 3),
+              'ollama_host': s.get('ollama_host','http://127.0.0.1:11434'),
+              'ollama_model': s.get('ollama_model','qwen3.5:2b-q4_K_M'),
+              'ollama_timeout': s.get('ollama_timeout',1800),
+              'pdf2zh_python': s.get('pdf2zh_python',r'D:\app\PDF2ZH\.venv\Scripts\python.exe'),
+              'pdf2zh_cache': s.get('pdf2zh_cache',r'D:\data\PDF2ZH\cache'),
+              'pdf2zh_assets': s.get('pdf2zh_assets',r'D:\data\PDF2ZH\assets'),
               'glossary': json.loads((CONFIG / 'glossary.json').read_text('utf-8')) if (CONFIG / 'glossary.json').exists() else {},
               'prompt': (CONFIG / 'translation_prompt.txt').read_text('utf-8') if (CONFIG / 'translation_prompt.txt').exists() else 'Translate into Simplified Chinese. Return only translation.'}
     key = os.getenv('LM_API_KEY', '')

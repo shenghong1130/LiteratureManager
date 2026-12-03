@@ -51,7 +51,7 @@ def test_library_and_backup(client,tmp_path):
     assert text.index('1 Introduction') < text.index('Each paragraph') < text.index('2 Methods')
     with pdf.open('rb') as f: assert c.post(f'/api/papers/{pid}/chinese',files={'file':('已授权中文.pdf',f,'application/pdf')}).status_code==200
     assert c.get('/api/papers/'+pid).json()['translated_source']=='imported'
-    assert c.post(f'/api/papers/{pid}/jobs',json={}).status_code==400 # no configured key
+    assert c.post(f'/api/papers/{pid}/jobs',json={'provider':'openai','external_consent':True}).status_code==400 # no configured key
     backup=c.post('/api/backups').json()
     archive=DATA/'backups'/backup['name']
     with zipfile.ZipFile(archive) as z:
@@ -100,9 +100,12 @@ def test_translation_resume_retry_cache_and_pdf(client,tmp_path):
         assert c.post('/api/settings/test').status_code==200
         pdf=create_paper(tmp_path/'翻译任务样本.pdf',doi='10.12345/translation.fixture')
         pid=upload(c,pdf)['id']
+        with pdf.open('rb') as f:
+            assert c.post(f'/api/papers/{pid}/chinese',files={'file':('人工附件.pdf',f)}).status_code==200
+        legacy_hash=hashlib.sha256((folder(pid)/'translated.pdf').read_bytes()).hexdigest()
         FixtureServer.delay=.15;FixtureServer.failures=1
-        j=c.post(f'/api/papers/{pid}/jobs',json={'pages':[1,2]}).json();jid=j['id']
-        assert c.post(f'/api/papers/{pid}/jobs',json={}).status_code==409
+        j=c.post(f'/api/papers/{pid}/jobs',json={'provider':'openai','external_consent':True,'pages':[1,2]}).json();jid=j['id']
+        assert c.post(f'/api/papers/{pid}/jobs',json={'provider':'openai','external_consent':True}).status_code==409
         deadline=time.time()+8
         while c.get('/api/jobs/'+jid).json()['completed']<1 and time.time()<deadline:time.sleep(.05)
         assert c.post(f'/api/jobs/{jid}/pause').status_code==200
@@ -116,24 +119,37 @@ def test_translation_resume_retry_cache_and_pdf(client,tmp_path):
         assert c.post(f'/api/jobs/{jid}/resume').status_code==200
         result=wait_job(c,jid);assert result['status']=='completed',result
         assert result['completed']==result['total']
-        out=folder(pid)/'translated.pdf'
+        out=folder(pid)/'translations/llm/translated.pdf'
         with fitz.open(out) as d:
             assert '中文字体' in d[0].get_text()
             assert len(d)>=4
             evidence=ROOT/'doc/验收截图';evidence.mkdir(exist_ok=True)
             d[0].get_pixmap(matrix=fitz.Matrix(1.2,1.2)).save(evidence/'中文PDF字体检查.png')
-        document=json.loads((folder(pid)/'translation.json').read_text('utf-8'))
+        document=json.loads((folder(pid)/'translations/llm/translation.json').read_text('utf-8'))
         assert len(document['mapping'])==2 and document['mapping'][0]['paragraphs']
-        assert (folder(pid)/'translated.md').exists()
+        assert (folder(pid)/'translations/llm/translated.md').exists()
+        assert hashlib.sha256((folder(pid)/'translated.pdf').read_bytes()).hexdigest()==legacy_hash
+        assert set(c.get('/api/papers/'+pid).json()['editions'])=={'legacy','llm'}
         initial_calls=FixtureServer.calls
-        second=c.post(f'/api/papers/{pid}/jobs',json={'pages':[1,2]}).json()
+        second=c.post(f'/api/papers/{pid}/jobs',json={'provider':'openai','external_consent':True,'pages':[1,2]}).json()
         assert wait_job(c,second['id'])['status']=='completed'
         assert FixtureServer.calls==initial_calls # all paragraphs from persisted cache
+        deadline=time.time()+5
+        while translation.THREADS and time.time()<deadline:time.sleep(.05)
+        archive=DATA/'backups'/c.post('/api/backups').json()['name']
+        translated_hash=hashlib.sha256(out.read_bytes()).hexdigest()
+        with zipfile.ZipFile(archive) as z:
+            assert f'data/library/{pid}/translations/llm/translated.pdf' in z.namelist()
+        with archive.open('rb') as f:
+            restored=c.post('/api/restore',files={'file':('engines.zip',f)},data={'confirm':'RESTORE'})
+        assert restored.status_code==200,restored.text
+        assert hashlib.sha256(out.read_bytes()).hexdigest()==translated_hash
+        assert hashlib.sha256((folder(pid)/'translated.pdf').read_bytes()).hexdigest()==legacy_hash
         # Cancel and invalid ranges.
-        assert c.post(f'/api/papers/{pid}/jobs',json={'pages':[99]}).status_code==400
+        assert c.post(f'/api/papers/{pid}/jobs',json={'provider':'openai','external_consent':True,'pages':[99]}).status_code==400
         for p in (DATA/'cache').glob('translation-*.json'):p.unlink()
         FixtureServer.delay=.3
-        third=c.post(f'/api/papers/{pid}/jobs',json={'pages':[1]}).json()
+        third=c.post(f'/api/papers/{pid}/jobs',json={'provider':'openai','external_consent':True,'pages':[1]}).json()
         assert c.post('/api/jobs/'+third['id']+'/cancel').status_code==200
         time.sleep(.5)
         assert c.get('/api/jobs/'+third['id']).json()['status']=='cancelled'

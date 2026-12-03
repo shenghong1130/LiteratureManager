@@ -1,5 +1,12 @@
 {
   "neural network": "神经网络",
   "machine learning": "机器学习",
-  "attention mechanism": "注意力机制"
+  "attention mechanism": "注意力机制",
+  "high-level synthesis": "高层次综合",
+  "HLS": "高层次综合（HLS）",
+  "FPGA": "FPGA",
+  "LLM": "大语言模型（LLM）",
+  "DSE": "设计空间探索（DSE）",
+  "SECDA": "SECDA",
+  "SECDA-DSE": "SECDA-DSE"
 }

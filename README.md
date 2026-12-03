@@ -2,19 +2,19 @@
 
 ## 1. 项目介绍
 
-LiteratureManager 是面向个人科研阅读的 Windows 本地 Web 应用，用于整理 PDF、多级分类、英文及中文阅读、Markdown 总结与笔记，并通过用户配置的 LLM API 翻译文献。数据保存在本机，默认仅监听回环地址 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**。
+LiteratureManager 是面向个人科研阅读的 Windows 本地 Web 应用，用于整理 PDF、多级分类、英文及中文阅读、Markdown 总结与笔记。翻译可选择 PDF2ZH 高保真引擎或 LLM 段落引擎，支持免费在线服务和本地 Ollama。数据保存在本机，默认仅监听回环地址 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**。
 
-项目位置：`D:\我\大学\LiteratureManager`。Phase 1 基础文献管理与 Phase 2 翻译系统已实现并集成；真实服务商翻译质量尚未验收。现已提供 Zotero 只读、复制式迁移工具，支持预检查和增量导入。没有配置 API Key 时，管理、阅读与手写笔记可正常使用。
+项目位置：`D:\我\大学\LiteratureManager`。Phase 1 基础文献管理与 Phase 2 翻译系统已集成，包含 Zotero 只读、复制式迁移。没有 API Key 时，管理、阅读、手写笔记及本地 Ollama 翻译均可使用；本地翻译需要先安装模型。
 
 ## 2. 系统界面
 
-以下为 v1.0.0 精简界面的真实运行截图，原路径文件已替换。截图使用自编验收文献，中文 PDF 为人工编写的对照样本，**不代表真实 API 翻译结果**。
+以下为先前 v1.0.0 精简界面的真实截图，尚未展示本次连续阅读器的布局变更。本次 Windows 浏览器工具在 URL 识别环节中止控制，新的界面截图待实际浏览器验收后替换。截图使用自编验收文献，中文 PDF 为人工编写的对照样本，**不代表真实 API 翻译结果**。
 
 三栏工作台：左侧分类、中间文献列表、右侧阅读与笔记，支持调整栏宽和专注阅读。未选择文献时显示“请选择文献”，空文献库显示“导入文献”；底部说明栏已移除。
 
 ![三栏文献管理工作台](doc/验收截图/01-三栏主界面.jpg)
 
-PDF.js 原文阅读：翻页、缩放、全文搜索与页码保存。
+PDF.js 原文阅读（下图为改进前的单页界面）：
 
 ![英文 PDF 阅读](doc/验收截图/02-英文PDF阅读.jpg)
 
@@ -29,16 +29,18 @@ PDF.js 原文阅读：翻页、缩放、全文搜索与页码保存。
 | 文献管理 | 单个、批量、拖拽导入 PDF；提取和编辑元数据；重命名、删除、独立导出 | 已实现；哈希与 DOI 去重已测试 |
 | 多级目录管理 | 新建、重命名、移动、删除目录；同篇文献加入多个分类 | 已实现；循环关系拒绝，删除分类保留文献 |
 | 搜索与收藏 | 标题、作者、关键词、DOI 搜索；收藏、最近阅读、未分类及排序 | 已实现并测试 |
-| PDF 阅读 | 翻页、缩放、文本选择、全文搜索、全屏、阅读进度保存 | 已实现；生产浏览器实际验证 |
-| 中文翻译 | 全文或指定页；术语表；Markdown / JSON / 中文 PDF；外部中文 PDF 关联 | 已实现；协议夹具与中文字体生成已验证，真实 API 翻译尚未验证 |
-| 双语对照 | 英文 PDF 与中文并排；页面 / 段落定位；外部译本按页同步 | 已实现；人工样本 UI 和生成映射测试通过，真实论文译文对齐尚未验证 |
-| 翻译任务管理 | 进度、暂停、继续、取消、失败重试、缓存、重启恢复 | 已实现；明确标注的本机协议夹具测试通过 |
+| PDF 阅读 | 连续多页、附近页面懒渲染、文本选择、全文搜索、适应页面 / 宽度、自定义缩放、全屏；详情滚动、折叠及沉浸阅读 | 已实现并通过编译；本次改版浏览器验收待完成，旧版阅读器已验收 |
+| 中文翻译 | PDF2ZH：中文 / 双语 PDF；LLM：全文、指定页或段落，中文 PDF / Markdown / JSON；术语表；已有中文附件 | 双引擎代码已集成；真实验证结果见下方安装与验收说明 |
+| 双语对照 | 按原文页分组连续阅读；重排译文一对多页映射；PDF / 段落对照；PDF2ZH 交替双语 PDF | 新版映射单元测试通过；旧版真实 SECDA 中文显示与点击定位已验收，新版 UI 待验收 |
+| 翻译任务管理 | 统一任务、进度、取消与错误；LLM 检查点和有限重试；PDF2ZH 官方事件与缓存 | LLM 支持暂停 / 继续；PDF2ZH 不支持暂停 / 断点恢复，重启后标为失败，须新建任务 |
 | 文献总结与阅读笔记 | 手工 Markdown 编辑、预览、自动保存；九项总结模板 | 已实现；AI 自动总结尚未开发 |
-| AI 模型配置 | OpenAI-compatible 地址、模型 ID、API Key、连接测试、提示词 | 已实现；DPAPI 和协议测试通过，真实服务商连接待用户配置 |
+| AI 模型配置 | Ollama 模型与连接检测；PDF2ZH 独立解释器；OpenAI-compatible 地址、Key、术语和提示词 | LLM 默认本地 Ollama；PDF2ZH 默认 SiliconFlowFree，须明确允许发送文本；不自动切换付费服务 |
 | 数据备份与恢复 | SQLite 一致性快照、文件 ZIP、恢复校验、恢复前备份 | 已实现；迁移附件及无 PDF 条目的恢复已测试 |
 | Zotero 文献迁移 | 元数据、分类树、多分类、PDF、标签、笔记、批注归档、额外附件；Dry-run、增量、去重 | 已实现；真实库完成迁移，专项测试覆盖多级目录与增量场景；本库没有 PDF 数据库批注或确认的中文译本 |
 
-原有验收范围和截图说明见 [V1.0 测试报告](doc/V1.0测试报告.md)。迁移专项测试位于 `tests/test_zotero.py`，测试数据与正式库隔离。本次完整后端测试 **7 passed**（1 个依赖弃用提示），TypeScript 检查及生产构建通过。
+原有验收范围和截图说明见 [V1.0 测试报告](doc/V1.0测试报告.md)。迁移、翻译及阅读状态测试均与正式库隔离；阅读测试覆盖视图独立保存、重启、备份恢复和旧备份兼容。前端测试覆盖一对多页映射、未翻译页及滚动位置计算。协议夹具不代表真实模型译文，编译和接口测试也不代表本次新界面已通过浏览器验收。
+
+本次自动检查：后端 **13 passed**（1 个依赖弃用提示），前端 **3 passed**；TypeScript 检查和生产构建通过。修改前备份中的 31 个既有文献、笔记及译本文件哈希全部不变，正式文献库仍为 8 篇、3 个分类。
 
 ## 4. 项目目录架构
 
@@ -49,15 +51,23 @@ LiteratureManager/
 │   │   ├── main.py                 FastAPI 路由、共享导入与分类操作
 │   │   ├── core.py                 SQLite、路径、元数据与密钥管理
 │   │   ├── pdf_service.py          PDF 解析及中文 PDF 生成
-│   │   ├── translation.py          API 适配、任务、缓存与检查点
+│   │   ├── translation.py          持久化任务、LLM 缓存与检查点
+│   │   ├── services/translation/
+│   │   │   ├── manager.py          双引擎统一入口
+│   │   │   ├── engines/            能力声明、LLM 输出、PDF2ZH 子进程监督
+│   │   │   └── providers/          Ollama 原生 API / OpenAI-compatible
 │   │   └── backup.py               一致性备份和校验恢复
 │   └── frontend/
 │       ├── src/App.tsx              三栏界面、设置、笔记和任务操作
-│       ├── src/PdfViewer.tsx        PDF.js 阅读器
+│       ├── src/PdfViewer.tsx        连续 PDF / 双语阅读、附近画布渲染
+│       ├── src/readingState.ts      分文献、分视图阅读状态保存与退出刷新
+│       ├── src/readingGeometry.ts   页面映射与滚动位置计算
+│       ├── src/TranslationPanel.tsx 双引擎任务窗口与本地模型设置
 │       ├── src/api.ts               类型和请求封装
 │       ├── src/style.css            界面样式
 │       ├── scripts/copy-pdf-assets.mjs  复制离线 PDF.js 资源
 │       ├── package.json / package-lock.json
+│       ├── tests/reading.test.mjs   页面映射与滚动计算测试
 │       └── vite.config.ts          开发代理与生产构建
 ├── config/
 │   ├── translation_prompt.txt      可编辑翻译提示词
@@ -70,6 +80,9 @@ LiteratureManager/
 │   └── backups/                    ZIP 数据备份
 ├── scripts/
 │   ├── install.ps1                 独立环境安装与前端构建
+│   ├── install_translation.ps1     Ollama / PDF2ZH 独立安装
+│   ├── start_ollama.ps1            本地 Ollama 服务、模型目录与并发限制
+│   ├── pdf2zh_worker.py            独立解释器调用官方流式 Python API
 │   ├── start.ps1 / stop.ps1        本地启动和受检停止
 │   ├── backup.ps1                  在线 / 离线备份及离线恢复
 │   ├── migrate_zotero.py           Zotero 预检查、迁移与逐文件校验
@@ -84,6 +97,8 @@ LiteratureManager/
 ├── .venv/                          项目独立 Python 环境（不展开）
 ├── .runtime/                       本地进程记录与日志（Git 排除）
 ├── requirements.txt
+├── requirements-pdf2zh.txt         外部 PDF2ZH 环境版本约束
+├── requirements-pdf2zh-win-py313.lock.txt  本机验证的独立环境依赖锁
 ├── .env.example                    环境变量示例，无真实密钥
 ├── .gitignore
 └── README.md
@@ -93,26 +108,37 @@ LiteratureManager/
 
 ## 5. 文献存储架构
 
-`data/library.db` 是查询和关系管理的依据：`papers` 保存基础元数据、原文 SHA256、页码及收藏状态，`folders` 保存分类树，`paper_folders` 保存文献与分类的多对多关系，`jobs` / `chunks` 保存翻译任务与段落检查点。迁移增加 `zotero_mappings`，记录源库身份、libraryID、Zotero Key、目标 ID 和增量指纹。
+`data/library.db` 是查询和关系管理的依据：`papers` 保存基础元数据、原文 SHA256、页码及收藏状态，`folders` 保存分类树，`paper_folders` 保存文献与分类的多对多关系，`jobs` / `chunks` 保存翻译任务与段落检查点。`reading_states` 按文献与视图保存页码、页内相对位置、缩放模式及详情折叠状态；不会把重排译本的页码直接当作原文页码。该表随数据库备份；旧备份恢复时补建空表，原有阅读页码仍保留。迁移增加 `zotero_mappings`，记录源库身份、libraryID、Zotero Key、目标 ID 和增量指纹。
 
 每篇本地文献使用随机生成的 32 位十六进制唯一 ID。分类名和论文标题不参与物理路径，重命名或移动不会改写原文，也不会改变 ID。
 
 ```text
 data/library/<paper_id>/
 ├── original.pdf                    原始 PDF；导入后保持字节不变
-├── translated.pdf                  自动生成或关联的中文 PDF
-├── translated.md                   自动生成的中文 Markdown
-├── translation.json                原文 / 译文段落、页码、bbox 及 PDF 映射
+├── translated.pdf                  兼容旧版 / 手工关联的中文 PDF
+├── translated.md / translation.json 旧版生成文件（若存在则继续读取）
 ├── metadata.json                   当前基础元数据、分类 ID 与阅读状态快照
 ├── summary.md                      手工文献总结
 ├── notes.md                        手工笔记及可读的 Zotero 笔记导入块
+├── translations/
+│   ├── pdf2zh/
+│   │   ├── translated.pdf          保留版式的中文 PDF
+│   │   ├── bilingual.pdf           英中交替页双语 PDF
+│   │   └── metadata.json           引擎 / 服务 / 版本 / 原文哈希 / 页码范围 / 映射
+│   └── llm/
+│       ├── translated.pdf          中文重排与原始附页
+│       ├── translated.md           逐页中文 Markdown
+│       ├── translation.json        双语段落 / 坐标 / 页面映射
+│       └── metadata.json           模型、时间、原文哈希、翻译范围及任务 ID
 ├── zotero/
 │   └── <source_id>-<libraryID>-<key>.json  源字段、作者角色、标签、原始 HTML、批注、附件清单
 └── attachments/
     └── <SHA256>.<扩展名>             额外版本、未确认译本及其他附件
 ```
 
-文件按需创建。Zotero 中真实存在但暂无原文的条目只保存元数据、笔记和归档，数据库 `pages=0`，没有伪造的 `original.pdf`；界面显示“暂无 PDF 附件”，禁用原文翻译。源端补齐后再次迁移会补入同一 ID。无父级笔记等不适合挂到论文的源数据，若存在则保留在 `data/library/_zotero/<source_id>/unattached.json`。
+文件按需创建；新任务只替换同一引擎的完整结果，不覆盖原文、另一引擎或旧版中文附件。中文阅读中的译本选择器可切换文件；导出菜单分别列出各引擎输出。所有结果均为独立普通文件，不依赖程序才能打开。
+
+Zotero 中真实存在但暂无原文的条目只保存元数据、笔记和归档，数据库 `pages=0`，没有伪造的 `original.pdf`；界面显示“暂无 PDF 附件”，禁用原文翻译。源端补齐后再次迁移会补入同一 ID。无父级笔记等不适合挂到论文的源数据，若存在则保留在 `data/library/_zotero/<source_id>/unattached.json`。
 
 逻辑分类与文件存储分离：同篇文献加入多个分类，仅增加 `paper_folders` 关系，不复制原始 PDF。界面修改所属分类集合即可移动；删除分类只移除关系，文献仍可从“全部文献”找到。永久删除文献需要二次确认。
 
@@ -131,26 +157,43 @@ flowchart LR
     B --> DB[(SQLite 元数据 / 分类 / 阅读状态)]
     B --> FS[本地 PDF / Markdown / JSON 文件]
     B --> P[PyMuPDF 解析与中文 PDF 生成]
-    B --> T[后台翻译线程与检查点]
+    B --> T[统一翻译任务管理]
     T --> DB
     T --> C[本地翻译缓存]
-    T -->|配置的地址与模型| L[OpenAI-compatible LLM API]
+    T --> LL[LLM 引擎 / PyMuPDF / 检查点]
+    LL --> O[本机 Ollama / Qwen3.5]
+    LL -->|显式选择| L[OpenAI-compatible API]
+    T --> W[独立 Python 子进程 / PDF2ZH 2.10.2]
+    W --> BD[BabelDOC 布局分析与 PDF 生成]
+    W --> O
+    W -->|确认外发| SF[SiliconFlowFree 免费服务]
     Z[Zotero 只读快照] --> S[离线迁移脚本]
     S -->|复用导入与目录逻辑| B
     S --> FS
 ```
 
-`translation.py` 提供 API 适配入口，当前使用 OpenAI-compatible `/chat/completions`，可扩展其他服务。任务和段落持久化到 SQLite，解析与翻译内容缓存到本地文件。API Key 通过当前 Windows 用户的 DPAPI 加密。
+`services/translation/manager.py` 统一创建、查询与控制任务；现有 `translation.py` 保留 LLM 检查点逻辑，`jobs.options` 保存引擎、服务、模型与能力信息，无需改动表结构。Ollama 使用原生 `/api/chat`，显式 `think:false`；OpenAI-compatible 保留 `/chat/completions`。PDF2ZH 通过独立 Python 运行官方 `do_translate_async_stream`，从实际事件保存阶段及百分比。主服务不导入 PDF2ZH 依赖。API Key 使用当前 Windows 用户的 DPAPI 加密。
 
 ```mermaid
 flowchart TD
-    A[原始 PDF + 全文或指定页] --> B[PyMuPDF 文本块 / 页码 / 坐标提取]
+    A[原始 PDF + 全文 / 指定页] --> X{选择引擎}
+    X -->|PDF2ZH| W[独立 Python + 官方流式接口]
+    W --> BD[BabelDOC 版面分析 / 分段 / 公式图表保护]
+    BD --> S{选择服务}
+    S -->|本地| O[Ollama / 关闭思考输出]
+    S -->|确认文本外发| F0[SiliconFlowFree]
+    O --> RC[官方缓存 / 译文回填 / 排版]
+    F0 --> RC
+    RC --> FP[中文 PDF + 双语 PDF + 元数据]
+    FP --> N[译本切换 / 同步定位 / 独立导出]
+    W --> CT[取消实际子进程 / 不提供暂停续传]
+    X -->|LLM| B[PyMuPDF 文本块 / 页码 / 坐标提取]
     B --> C[启发式单双栏排序与章节段落分块]
     C --> D[保存任务配置及段落检查点]
     D --> E{命中内容与配置缓存?}
     E -->|是| H[保存译文及原文映射]
     E -->|否| F[调用用户配置的真实 LLM API]
-    F --> G{请求及内容检查通过?}
+    F --> G{请求及数字引用检查通过?}
     G -->|是| H
     G -->|否| I[有限重试 / 失败状态 / 保留断点]
     I -->|用户继续| E
@@ -158,7 +201,7 @@ flowchart TD
     J -->|是| E
     J -->|否| K[结构化 JSON + Markdown]
     K --> L[嵌入中文字体重排 PDF 并附原始页]
-    L --> N[中文阅读 / 双语定位 / 导出]
+    L --> N
     D --> Q[暂停或取消：保存状态与已完成段落]
     Q -->|暂停后继续或重启恢复| E
 ```
@@ -180,9 +223,43 @@ powershell -ExecutionPolicy Bypass -File scripts/stop.ps1
 
 安装脚本创建独立虚拟环境、安装依赖并构建前端；首次安装需要网络。项目 `.npmrc` 使用国内 npm 镜像并限制并发，可按需要修改该文件。安装完成后基础功能可离线使用。8000 端口被其他程序占用时不会自动关闭其他程序；仅支持单个后端进程，不使用多个 Uvicorn worker。
 
-在“设置与备份”中填写 API 版本前缀（通常以 `/v1` 结束）、服务商提供的模型 ID 和自己的 API Key，再保存并测试连接。连接测试会发起真实请求，可能产生费用。也可复制 `.env.example` 为 `.env`，配置 `LM_API_BASE`、`LM_MODEL`、`LM_API_KEY`；界面保存的设置优先。模型名与密钥没有硬编码。
+**双引擎独立安装。** PDF2ZH 需要 Python 3.10–3.13；不把其依赖安装到 LiteratureManager 的 `.venv`。程序默认在 `D:\app\Ollama` 和 `D:\app\PDF2ZH\.venv`，模型权重在 `D:\data\Ollama\models`，缓存与资源在 `D:\data\PDF2ZH\cache` / `assets`。先确保当前账户可写这两个程序目录，再运行：
 
-Key 不返回前端、不进入 Git 或备份。DPAPI 密钥不能直接迁移到另一台电脑或另一位 Windows 用户；恢复后应重新填写。API 客户端直接连接配置地址，不继承系统代理变量。任务创建时保存地址、模型、术语及提示词快照；续传沿用快照，Key 读取当前配置。暂停后须等待当前请求返回并保存检查点；取消的任务不能继续，可新建任务利用缓存。
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install_translation.ps1
+# 后续启动本地模型服务（仅监听 127.0.0.1:11434）
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_ollama.ps1
+```
+
+安装脚本使用官方 Ollama 独立 ZIP 和独立 Python 环境，固定 PDFMathTranslate-next 2.10.2 / BabelDOC 0.7.1；Python 3.13 使用已验证的 Windows 依赖锁，其他受支持 Python 使用顶层版本约束。首次下载需要网络。可用 `-OllamaDirectory`、`-PDF2ZHDirectory` 更改程序路径，随后在设置中填写 PDF2ZH Python 的实际位置。`start_ollama.ps1` 设置当前用户的 `OLLAMA_MODELS`，限制一个并发请求、一个常驻模型和 4096 上下文；不修改系统 Python、GPU 驱动或全局代理。
+
+本机硬件为 i5-8265U（4 核 8 线程）、19.82 GiB 内存，初检可用约 4.58 GiB，MX250 2 GiB 显存、419.72 驱动，D 盘余量约 277 GiB。依据 [Ollama GPU 要求](https://docs.ollama.com/gpu)，现有驱动不适合当前 GPU 后端，因此选用 CPU 推理及单个 `qwen3.5:2b-q4_K_M`，不同时下载 4B / 9B。模型名称是可编辑的默认配置，实际使用前会检测是否已安装；不会静默下载或替换模型。原生请求及 PDF2ZH 的本机转发层均显式关闭思考输出，使用 4 线程、4096 上下文、32 批处理和内存映射；较小批处理避免本机默认 512 批处理的内存分配失败，关闭重复惩罚以减少译文遗漏。托管 Ollama 服务另将提示缓存限制为 128 MiB、上下文检查点限制为 4，减少 Windows 提交内存占用；依赖安装与本地推理宜顺序执行。
+
+PDF2ZH 与 BabelDOC 当前使用固定的 `Path.home()/.cache/...`：仅对子进程重定向用户目录到 `D:\data\PDF2ZH\cache\home`，其 `.cache/babeldoc` 通过 NTFS Junction 指向 `D:\data\PDF2ZH\assets`。翻译 SQLite 缓存位于 `cache\home\.cache\pdf2zh_next\cache.v1.db`；字体、布局模型和 tiktoken 资源进入 `assets`。不改变真实 Windows 用户目录。设置中的“检测引擎与模型”会显示独立包版本，后端检测结果还提供实际缓存路径。
+
+在“设置与备份 → 本地与双引擎”保存 Ollama 地址、模型与 PDF2ZH Python 路径后，检测模型并测试本地翻译。在论文的“翻译文献”窗口选择引擎、服务和页码；LLM 还可加载并选择段落。PDF2ZH 默认 SiliconFlowFree，点击允许发送文本后才能开始；也可切换 Ollama。LLM 默认 Ollama。免费服务失败不会切换到其他服务；中文阅读上方可选择译本，PDF2ZH 还可直接打开双语 PDF。
+
+如需 OpenAI-compatible，在“模型连接”中填写 API 版本前缀（通常以 `/v1` 结束）、模型 ID 和自己的 API Key，再保存测试。该服务由用户显式选择，可能产生费用。也可复制 `.env.example` 为 `.env`，配置 `LM_API_BASE`、`LM_MODEL`、`LM_API_KEY`；界面保存值优先。Key 不写入源码。
+
+Key 不返回前端、不进入 Git 或备份。DPAPI 密钥不能直接迁移到另一台电脑或另一位 Windows 用户；恢复后应重新填写。任务创建时保存引擎、服务、地址、模型、术语及提示词快照；LLM 续传沿用快照，Key 读取当前配置。LLM 暂停后须等待当前请求返回并保存检查点；取消的任务不能继续，可新建任务利用缓存。PDF2ZH 不原生支持暂停或断点恢复，界面不提供这两个按钮；取消会终止本任务子进程树，重启后未完成任务标为失败，须重新创建。为限制内存，系统同一时间只运行一个翻译任务。
+
+**连续阅读。** 右侧详情与 PDF 共用纵向滚动，标题和作者可向上滚出，选项卡与 PDF 工具栏吸顶。工具栏可选择“适应宽度”“适应页面”或输入 25%–400% 比例；搜索按钮展开全文搜索。选项卡右侧可折叠信息或进入沉浸阅读。滚动时保存当前页及页内相对位置，切换文献、译本或重启后分别恢复。附近页面才创建画布，单个画布限制像素预算；页面尺寸占位用于维持滚动位置。
+
+双语对照将每张原文页与其中文页面组放在同一行，共用滚动位置。LLM 重排译文按 `translated_start` 至 `translated_end` 映射，不将原文附页重复列入中文栏；也可切换段落对照，点击段落定位原文。PDF2ZH 使用单页映射，另提供交替双语 PDF 的连续阅读选项卡。未翻译页明确提示；外部中文 PDF 页数不同且无可靠映射时不强制同步，可在中文翻译中独立阅读。
+
+**真实翻译实测（本机 CPU，2026-12-03）。** 以下为此前已完成的翻译与旧版阅读验证；新版连续阅读尚待浏览器验收。
+
+| 测试 | 实际结果与耗时 |
+|---|---|
+| LLM / Ollama，SECDA 六页全文 | 70 段，生成 19 页中文重排及原文附页、Markdown、JSON；约 29.5 分钟墙钟时间，包含人工暂停与前 12 段缓存，不能作为纯推理速度基准 |
+| LLM 同配置全文缓存 | 70 段复用，约 80.5 秒生成输出；新增模型请求为 0 |
+| LLM 指定段落、暂停继续 | TimelyHLS 标题段约 17.3 秒；HLS 术语表生效；SECDA 页级任务验证真实暂停与断点继续 |
+| PDF2ZH / Ollama，SECDA 第 3 页 | 约 390.6 秒；输出六页 mono、十二页 dual，目标页含约 1000 个中文字符；双栏和两幅流程图可读，dual 原文页渲染与原文件一致 |
+| PDF2ZH / SiliconFlowFree，同一页 | 初次约 166 秒，出现限流和 HTTP 500/525；已加入最终失败请求检查，避免仅凭 PDF 生成就发布结果。重试约 187.9 秒完成，真实中文已生成；服务稳定性不保证 |
+
+Ollama 原生短句冷启动实测约 33.5 秒、生成约 9.4 token/s；正文通常更慢。采样推理 CPU 约占 8 个逻辑处理器总量的 39%，Ollama 工作集约 2.7 GiB，GPU 未参与推理。PDF2ZH 另有布局分析进程，曾观察到约 0.85 GiB 工作集，以及 Windows 提交内存不足警告。小模型曾错误扩展缩写和误译术语；保留原文、术语表及数字引用校验不能代替人工校订。原始 PDF 与已有笔记均通过备份文件哈希核对。
+
+**许可证。** [PDFMathTranslate-next](https://github.com/PDFMathTranslate/PDFMathTranslate-next/blob/main/LICENSE) 与 [BabelDOC](https://github.com/funstory-ai/BabelDOC/blob/main/LICENSE) 均采用 AGPL-3.0；既有 PyMuPDF 也有其开源许可约束。本仓库通过独立进程调用外部安装，未复制或提交上游实现、模型和二进制。进程分离不等于免除许可证义务：当前仓库尚无整体 LICENSE，不能据此宣称可按 MIT 或闭源方式分发整合版本。若向他人分发或提供网络服务，应先确定整合代码的适用许可证并满足 AGPL 对许可证、对应源码等要求。Ollama 及所选模型的许可分别以上游软件和模型自带许可证为准。
 
 ```powershell
 # 备份；运行中通过本机 API，停止时离线处理
@@ -196,9 +273,10 @@ powershell -ExecutionPolicy Bypass -File scripts/backup.ps1 -Restore 'D:\路径\
 cd app/frontend
 npm.cmd exec tsc -- -b
 npm.cmd run build
+npm.cmd test
 ```
 
-设置页也支持在线备份和 ZIP 恢复。备份包含文献、扩展附件、数据库、笔记、译文及应用 JSON 缓存，不包含依赖或密钥。开发模式可分别启动 `python -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000 --reload`（使用项目 Python）和前端 `npm.cmd run dev`；Vite 代理 `/api`。API 文档位于 `/docs`。PDF.js 字体、CMap、WASM 在生产构建时复制到本地。
+设置页也支持在线备份和 ZIP 恢复。备份包含文献、扩展附件、数据库、笔记、两引擎译本及应用 JSON 缓存，不包含依赖、密钥、Ollama 权重或外部 PDF2ZH 缓存。外部缓存丢失可重新生成，已导出的译本不受影响。开发模式可分别启动 `python -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000 --reload`（使用项目 Python）和前端 `npm.cmd run dev`；Vite 代理 `/api`。API 文档位于 `/docs`。PDF.js 字体、CMap、WASM 在生产构建时复制到本地。
 
 ## 8. Zotero 文献迁移
 
@@ -239,10 +317,10 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 
 ## 9. 当前局限性
 
-- **真实 API 翻译尚未验证**：用户未配置真实 Key。任务、重试、缓存和中文 PDF 测试使用明确标注的本机协议夹具，不能视为服务商兼容性、专业翻译质量或费用验收。
+- **OpenAI-compatible 真实服务商尚未验证**：用户未配置真实 Key。协议夹具不能视为服务商兼容性或费用验收；本地与免费服务的实际验收情况单独说明。
 - **不支持 OCR**：扫描 PDF、图片中的文字和加密内容不能直接作为可翻译正文；提取的标题、作者、DOI 也可能需要人工修正。
-- **复杂排版需核对**：单双栏排序是启发式，跨栏标题、脚注、表格结构和跨页段落可能不准确。译文重排并附原始页，Markdown 不嵌入源图，不复刻原文版式。
-- **外部中文 PDF 按页同步**：没有自动段落映射；页数或排版不同时需要人工定位。真实模型输出的完整映射和质量仍需实际验收。
+- **复杂排版需核对**：LLM 单双栏排序是启发式，输出重排并附原始页；Markdown 不嵌入源图。PDF2ZH 尽量保留双栏、公式及图表，仍可能出现字体替换或局部溢出；为控制本机资源，表内文字翻译与自动术语提取关闭，原图和表格保留。两种输出均需人工校核。
+- **外部中文 PDF 按页同步**：没有自动段落映射；页数或排版不同时需要人工定位。LLM 页码和段落映射已实测，但无法据此保证所有论文的语义和排版质量。
 - **AI 自动总结、论文问答、多文献分析尚未开发**：目前只有手工总结与笔记，预留接口返回 501。
 - **迁移为单向复制**：不是 Zotero 双向同步；没有可编辑 PDF 批注 UI。Markdown 转换不完全还原富文本格式，完整 HTML 和批注保存在 JSON；笔记内嵌图片资源尚未转换为 Markdown 图片。超大文献库性能尚未验收。
 
@@ -251,8 +329,8 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 | 阶段 | 范围 | 当前状态 |
 |---|---|---|
 | Phase 1 | 基础文献管理、目录、搜索、阅读、手工总结和笔记 | 已完成，保留现有实现 |
-| Phase 2 | 可配置翻译服务、任务恢复、中文输出和双语对照 | 已实现并完成协议验收；真实 API 验收待完成 |
+| Phase 2 | 可配置翻译服务、任务恢复、中文输出和双语对照 | 已实现；本地 LLM 已完成真实全文验收，OpenAI-compatible 真实服务商仍待配置验证 |
 | Phase 3 | AI 文献总结与论文问答 | 预留接口，未实现 |
 | Phase 4 | 多文献分析与研究辅助 | 规划范围，未实现 |
 
-版本安排保持 [开发路线](doc/开发路线.md) 中的 V1.1 阅读与翻译可靠性、V1.2 研究工作流、V2 AI 辅助规划。本次仅完善说明和迁移，不调整原有版本规划。优先完成用户自配 API 的授权短文验收，再推进 OCR、复杂排版专项测试与译文人工校订。
+版本安排保持 [开发路线](doc/开发路线.md) 中的 V1.1 阅读与翻译可靠性、V1.2 研究工作流、V2 AI 辅助规划。双引擎属于现有翻译模块的扩展，不包含 AI 自动总结或问答；后续优先推进 OCR、复杂排版专项测试与译文人工校订。

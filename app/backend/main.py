@@ -9,6 +9,7 @@ import zipfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
+from typing import Literal
 
 import pymupdf as fitz
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -18,6 +19,7 @@ from pydantic import BaseModel, Field
 from .core import ROOT, CONFIG, DATA, LOCK, SUMMARY, atomic_text, db, folder, init, now, paper_row, protect, settings, sync_meta, write_json
 from .pdf_service import extract, metadata, normalize_doi
 from . import translation, backup as backups
+from .services.translation import manager
 
 # Windows registry MIME mappings can override Python's .mjs default.
 # Module workers require a JavaScript MIME type in Chromium.
@@ -219,6 +221,33 @@ def progress(pid:str,data:Progress):
     sync_meta(pid)
     return {'ok':True}
 
+class ReadingState(BaseModel):
+    page:int=Field(default=1,ge=1,le=100000)
+    offset:float=Field(default=0,ge=0,le=1)
+    at_top:bool=False
+    zoom:float=Field(default=1,ge=.25,le=4)
+    fit:Literal['width','page','custom']='width'
+    tab:Literal['original','chinese','bilingual','dual','summary','notes']='original'
+    edition:Literal['legacy','llm','pdf2zh']='llm'
+    collapsed:bool=False
+    comparison:Literal['pdf','paragraph']='pdf'
+
+@app.get('/api/papers/{pid}/reading-state')
+def reading_states(pid:str):
+    paper_row(pid)
+    with db() as c:
+        return {r['view_key']:json.loads(r['state']) for r in c.execute('SELECT view_key,state FROM reading_states WHERE paper_id=?',(pid,))}
+
+@app.put('/api/papers/{pid}/reading-state/{view_key}')
+def save_reading_state(pid:str,view_key:str,data:ReadingState):
+    import re
+    if not re.fullmatch('[a-z0-9_-]{1,64}',view_key):raise ValueError('阅读视图标识无效')
+    with LOCK,db() as c:
+        paper_row(pid,c)
+        c.execute('INSERT INTO reading_states VALUES(?,?,?,?) ON CONFLICT(paper_id,view_key) DO UPDATE SET state=excluded.state,updated_at=excluded.updated_at',
+                  (pid,view_key,json.dumps(data.model_dump()),now()))
+    return {'ok':True}
+
 @app.delete('/api/papers/{pid}')
 def delete_paper(pid:str,confirm:str=''):
     if confirm != pid: raise HTTPException(400,'永久删除需要确认文献 ID')
@@ -297,19 +326,34 @@ def extraction(pid:str):
 
 class JobInput(BaseModel):
     pages:list[int]|None=None
+    engine:str='llm'
+    provider:str|None=None
+    paragraph_ids:list[str]|None=None
+    external_consent:bool=False
 
 @app.post('/api/papers/{pid}/jobs')
-def new_job(pid:str,data:JobInput): return translation.create_job(pid,data.pages)
+def new_job(pid:str,data:JobInput): return manager.create(pid,**data.model_dump())
 
 @app.get('/api/jobs')
 def jobs():
-    with db() as c: return [dict(r) for r in c.execute('SELECT * FROM jobs ORDER BY created_at DESC')]
+    with db() as c: ids=[r[0] for r in c.execute('SELECT id FROM jobs ORDER BY created_at DESC')]
+    return [manager.get(jid) for jid in ids]
 
 @app.get('/api/jobs/{jid}')
-def job(jid:str): return translation.job_row(jid)
+def job(jid:str): return manager.get(jid)
 
 @app.post('/api/jobs/{jid}/{action}')
-def control_job(jid:str,action:str): return translation.control(jid,action)
+def control_job(jid:str,action:str): return manager.control(jid,action)
+
+@app.get('/api/papers/{pid}/translations/{engine}/{name}')
+def translation_file(pid:str,engine:str,name:str,download:bool=False):
+    paper_row(pid)
+    allowed={'llm':{'translated.pdf','translated.md','translation.json','metadata.json'},
+             'pdf2zh':{'translated.pdf','bilingual.pdf','metadata.json'}}
+    if engine not in allowed or name not in allowed[engine]:raise HTTPException(404)
+    path=folder(pid)/'translations'/engine/name
+    if not path.is_file():raise HTTPException(404,'该译本文件尚未生成')
+    return FileResponse(path,filename=name if download else None,media_type='application/pdf' if name.endswith('.pdf') else None)
 
 @app.get('/api/settings')
 def get_settings(): return settings()
@@ -323,13 +367,20 @@ class SettingsInput(BaseModel):
     retries:int=Field(default=3,ge=0,le=6)
     glossary:dict[str,str]=Field(default_factory=dict)
     prompt:str=Field(min_length=1,max_length=20000)
+    ollama_host:str=Field(default='http://127.0.0.1:11434',max_length=2000)
+    ollama_model:str=Field(default='qwen3.5:2b-q4_K_M',max_length=200)
+    ollama_timeout:int=Field(default=1800,ge=30,le=7200)
+    pdf2zh_python:str=Field(default=r'D:\app\PDF2ZH\.venv\Scripts\python.exe',max_length=2000)
+    pdf2zh_cache:str=Field(default=r'D:\data\PDF2ZH\cache',max_length=2000)
+    pdf2zh_assets:str=Field(default=r'D:\data\PDF2ZH\assets',max_length=2000)
 
 @app.put('/api/settings')
 def update_settings(data:SettingsInput):
     with LOCK:
         path = CONFIG/'settings.json'
         s = json.loads(path.read_text('utf-8')) if path.exists() else {}
-        for k in ['api_base','model','timeout','retries']: s[k]=getattr(data,k).strip() if isinstance(getattr(data,k),str) else getattr(data,k)
+        for k in ['api_base','model','timeout','retries','ollama_host','ollama_model','ollama_timeout','pdf2zh_python','pdf2zh_cache','pdf2zh_assets']:
+            s[k]=getattr(data,k).strip() if isinstance(getattr(data,k),str) else getattr(data,k)
         if data.clear_key: s.pop('key_blob',None)
         elif data.api_key: s['key_blob']=protect(data.api_key)
         write_json(path,s)
@@ -345,6 +396,32 @@ def test_connection():
     except HTTPException: raise
     except Exception as e:
         raise HTTPException(502,str(e) if isinstance(e,RuntimeError) else '连接失败，请检查 API 地址、网络及配置')
+
+@app.get('/api/translation/engines')
+def engine_status():
+    from .services.translation.providers import ollama
+    from .services.translation.engines import pdf2zh_engine
+    from .services.translation.engines.base import CAPABILITIES
+    s=settings();result={'capabilities':CAPABILITIES}
+    try:result['ollama']={'available':True,**ollama.models(s['ollama_host'])}
+    except Exception:result['ollama']={'available':False,'error':'无法连接本机 Ollama'}
+    try:result['pdf2zh']={'available':True,**pdf2zh_engine.probe(s)}
+    except Exception:result['pdf2zh']={'available':False,'error':'PDF2ZH 独立环境尚不可用'}
+    return result
+
+class TranslationTest(BaseModel):
+    provider:str='ollama'
+
+@app.post('/api/translation/test')
+def local_translation_test(data:TranslationTest):
+    if data.provider!='ollama':raise HTTPException(400,'外部服务请使用设置中的连接测试或显式创建翻译任务')
+    s=settings(True);s.update(provider='ollama',api_base=s['ollama_host'],model=s['ollama_model'],timeout=s['ollama_timeout'])
+    try:
+        from .services.translation.providers.ollama import validate
+        validate(s,probe=True)
+        return {'ok':True,'response':translation.completion(s,'High-level synthesis generates FPGA accelerators.')}
+    except HTTPException:raise
+    except Exception:raise HTTPException(502,'Ollama 推理失败，请检查模型及本机资源')
 
 @app.post('/api/backups')
 def create_backup():

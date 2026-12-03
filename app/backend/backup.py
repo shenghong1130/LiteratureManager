@@ -66,12 +66,18 @@ def restore(archive):
                     folder(pid)
                     if pages > 0 and not (stage/'data/library'/pid/'original.pdf').is_file():
                         raise ValueError('备份缺少原始文献')
-                c.execute("UPDATE jobs SET status='paused' WHERE status IN ('queued','running')")
+                for jid, options in c.execute("SELECT id,options FROM jobs WHERE status IN ('queued','running')").fetchall():
+                    state='failed' if json.loads(options).get('engine')=='pdf2zh' else 'paused'
+                    c.execute('UPDATE jobs SET status=? WHERE id=?',(state,jid))
                 c.commit()
             # Always create an undo snapshot before replacement; all API writes share LOCK.
             previous = backup()
             with closing(sqlite3.connect(source)) as src, closing(sqlite3.connect(DATA/'library.db')) as dest:
                 src.backup(dest)
+            # Older backups predate per-view reading positions. Add only the
+            # compatible table; do not run task recovery against live threads.
+            with db() as c:
+                c.execute('CREATE TABLE IF NOT EXISTS reading_states(paper_id TEXT REFERENCES papers(id) ON DELETE CASCADE, view_key TEXT NOT NULL, state TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(paper_id,view_key))')
             for name in ['library']:
                 target = DATA/name
                 if target.exists():
@@ -91,7 +97,7 @@ def restore(archive):
                 atomic_text(CONFIG/'translation_prompt.txt',s.get('prompt',''))
                 existing = CONFIG/'settings.json'
                 old = json.loads(existing.read_text('utf-8')) if existing.exists() else {}
-                for k in ['api_base','model','timeout','retries']:
+                for k in ['api_base','model','timeout','retries','ollama_host','ollama_model','ollama_timeout','pdf2zh_python','pdf2zh_cache','pdf2zh_assets']:
                     if k in s:
                         old[k]=s[k]
                 write_json(existing,old)

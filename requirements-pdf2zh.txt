@@ -1,0 +1,3 @@
+# Install only into the independent PDF2ZH environment.
+pdf2zh-next==2.10.2
+babeldoc==0.7.1
