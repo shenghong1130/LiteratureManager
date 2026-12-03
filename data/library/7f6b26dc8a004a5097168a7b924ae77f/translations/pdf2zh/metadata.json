@@ -1,0 +1,85 @@
+{
+  "engine": "pdf2zh",
+  "provider": "siliconflowfree",
+  "model": "SiliconFlowFree",
+  "application_version": "1.0.0",
+  "versions": {
+    "pdf2zh-next": "2.10.2",
+    "babeldoc": "0.7.1"
+  },
+  "created_at": "2026-12-03T10:20:22.266907+00:00",
+  "source_sha256": "5ed0d7e640e79fa0e667bf7c55f07f0b98bd5b498970f0afa16e4b9a6619a8a7",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "paragraph_ids": [],
+  "job_id": "63992578894947f0ac5f70eceec7861e",
+  "seconds": 153.72626852989197,
+  "mapping": [
+    {
+      "source_page": 1,
+      "translated_start": 1,
+      "bilingual_original": 1,
+      "bilingual_translated": 2
+    },
+    {
+      "source_page": 2,
+      "translated_start": 2,
+      "bilingual_original": 3,
+      "bilingual_translated": 4
+    },
+    {
+      "source_page": 3,
+      "translated_start": 3,
+      "bilingual_original": 5,
+      "bilingual_translated": 6
+    },
+    {
+      "source_page": 4,
+      "translated_start": 4,
+      "bilingual_original": 7,
+      "bilingual_translated": 8
+    },
+    {
+      "source_page": 5,
+      "translated_start": 5,
+      "bilingual_original": 9,
+      "bilingual_translated": 10
+    },
+    {
+      "source_page": 6,
+      "translated_start": 6,
+      "bilingual_original": 11,
+      "bilingual_translated": 12
+    },
+    {
+      "source_page": 7,
+      "translated_start": 7,
+      "bilingual_original": 13,
+      "bilingual_translated": 14
+    },
+    {
+      "source_page": 8,
+      "translated_start": 8,
+      "bilingual_original": 15,
+      "bilingual_translated": 16
+    },
+    {
+      "source_page": 9,
+      "translated_start": 9,
+      "bilingual_original": 17,
+      "bilingual_translated": 18
+    }
+  ],
+  "pause_supported": false,
+  "resume_supported": false,
+  "table_text_translation": false
+}

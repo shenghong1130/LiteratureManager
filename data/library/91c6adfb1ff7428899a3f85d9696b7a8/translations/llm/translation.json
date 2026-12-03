@@ -1,0 +1,1360 @@
+{
+  "engine": "llm",
+  "provider": "ollama",
+  "model": "qwen3.5:2b-q4_K_M",
+  "application_version": "1.0.0",
+  "versions": {
+    "ollama_version": "0.40.19",
+    "model_digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  "created_at": "2026-12-03T08:24:07.483207+00:00",
+  "source_sha256": "7b408804f31d7338d21f5b2a1296df80d2b4d6f0049ebe69302fed871d7b9e6a",
+  "pages": [
+    {
+      "page": 1,
+      "chunks": [
+        {
+          "id": "p1-b1",
+          "source_page": 1,
+          "source": "Accepted to the Machine Learning for Architecture and Systems Workshop (MLArchSys), co-located with ISCA 2026.",
+          "translated": "被邀请参加架构与系统机器学习的研讨会（MLArchSys），该活动与 ISCA 2026 同期举办。",
+          "section": "",
+          "bbox": [
+            89.65599822998047,
+            18.511507034301758,
+            522.3475952148438,
+            27.477907180786133
+          ]
+        },
+        {
+          "id": "p1-b2",
+          "source_page": 1,
+          "source": "Towards Autonomous Accelerator Design:\nFPGA Accelerator Generation with SECDA",
+          "translated": "面向自主加速器设计：基于安全加密的硬件加速设计（SECDA）",
+          "section": "",
+          "bbox": [
+            89.86399841308594,
+            53.09867858886719,
+            522.1383056640625,
+            104.90399932861328
+          ]
+        },
+        {
+          "id": "p1-b3",
+          "source_page": 1,
+          "source": "Vinamra Sharma\nXingjian Fu\nJude Haris\nJos´e Cano\nSchool of Computing Science, University of Glasgow, Scotland, UK\n{2805343s, 3065487f}@student.gla.ac.uk ,{jude.haris, jose.canoreyes,}@glasgow.ac.uk",
+          "translated": "Vinamra Sharma\nXingjian Fu\nJude Haris\nJos´e Cano\n计算机学院，格拉斯哥大学，苏格兰，英国\n{2805343s, 3065487f}@student.gla.ac.uk ,{jude.haris, jose.canoreyes,}@glasgow.ac.uk",
+          "section": "",
+          "bbox": [
+            113.82000732421875,
+            121.9668197631836,
+            495.38116455078125,
+            156.523681640625
+          ]
+        },
+        {
+          "id": "p1-b4",
+          "source_page": 1,
+          "source": "Abstract—Designing FPGA-based accelerators for modern artificial intelligence workloads requires exploring a large and\ncomplex hardware design space that involves architectural parameters, data flow strategies, and memory hierarchies, making\nthe process very time consuming. While existing methodologies such as SECDA enable rapid hardware-software co-design\nthrough SystemC simulation and FPGA execution, identifying\nefficient accelerator configurations remains a largely manual\nprocess requiring extensive domain knowledge. SECDA-DSE is\na framework that integrates Large Language Models (LLMs)\ninto the SECDA ecosystem to guide design space exploration\n(DSE) of FPGA-based accelerators. It combines a structured DSE\nExplorer for generating candidate architectures with an LLM\nStack that performs reasoning-guided exploration using retrievalaugmented generation and chain-of-thought prompting, coupled\nwith a feedback loop for iterative and reinforced refinement.\nBuilding on our previous work introducing SECDA-DSE, this\npaper extends its evaluation by generating three accelerator\ndesigns, including element-wise vector multiplication, 2D convolution, and matrix transpose, and performing end-to-end execution\non FPGA hardware. The results show that SECDA-DSE can generate SECDA-compliant accelerator designs that are successfully\nsynthesized and executed on FPGA hardware. Furthermore, the\ngenerated designs capture kernel-specific trade-offs between compute parallelism and data movement, highlighting the potential\nof LLM-guided exploration to adapt architectural configurations\nacross diverse workloads while reducing exploration time and\nthe need for extensive human expertise.",
+          "translated": "摘要——为现代人工智能工作负载设计基于FPGA的加速器，需要探索一个庞大且复杂的硬件设计空间，该空间涉及架构参数、数据流策略和内存层次结构，使得该过程耗时很长。虽然现有的方法，如SECDA，能够通过SystemC仿真和FPGA执行实现快速软硬协同设计，但高效加速器配置的识别仍是一个需要大量领域知识的繁重手动过程。SECDA-DSE是一个框架，将大语言模型（LLMs）集成到SECDA生态系统中，以指导基于FPGA的加速器设计空间探索（DSE）。它结合了用于生成候选架构的结构化DSE探索器，以及一个执行基于检索增强生成（RAG）和思维链提示的推理引导探索的LLM堆栈，并辅以用于迭代和强化细化的反馈循环。\n基于我们先前介绍SECDA-DSE的工作，本文扩展了其评估，生成了三种加速器设计，包括逐元素向量乘法、2D卷积和矩阵转置，并在FPGA硬件上执行端到端执行。结果表明，SECDA-DSE能够生成符合SECDA规范的加速器设计，这些设计已成功在FPGA硬件上综合和执行。此外，生成的设计捕捉了计算并行度和数据移动之间的特定核权衡，突显了LLM引导探索在适应不同工作负载的架构配置方面的潜力，同时减少了探索时间，并减少了需要大量人类专家的经验。",
+          "section": "",
+          "bbox": [
+            48.96400451660156,
+            183.5351104736328,
+            300.0245666503906,
+            461.982666015625
+          ]
+        },
+        {
+          "id": "p1-b5",
+          "source_page": 1,
+          "source": "arXiv:2606.11117v1  [cs.AR]  9 Jun 2026",
+          "translated": "arXiv:2606.11117v1  [cs.AR]  2026 年 6 月 9 日",
+          "section": "",
+          "bbox": [
+            10.940000534057617,
+            227.67999267578125,
+            37.619998931884766,
+            564.3200073242188
+          ]
+        },
+        {
+          "id": "p1-b6",
+          "source_page": 1,
+          "source": "I. INTRODUCTION",
+          "translated": "I. 引言",
+          "section": "",
+          "bbox": [
+            135.6199951171875,
+            475.17962646484375,
+            213.37619018554688,
+            485.1422424316406
+          ]
+        },
+        {
+          "id": "p1-b7",
+          "source_page": 1,
+          "source": "Designing FPGA-based accelerators for modern artificial\nintelligence (AI) workloads requires selecting among interacting architectural choices, including compute parallelism, tiling\nfactors, memory hierarchy organization, dataflow strategies,\nand on-chip resource allocation. These choices jointly affect\nlatency, throughput, bandwidth pressure, and FPGA resource\nutilization, making accelerator design space exploration both\nexpensive and expertise-intensive [14]. Although FPGA-based\naccelerators provide flexibility and energy efficiency compared\nto fixed-function ASICs, identifying performant accelerator\nconfigurations remains a significant challenge due to the large\nnumber of architectural permutations and optimization tradeoffs.\nExisting methodologies such as SECDA [6] and toolkits like\nSECDA-TFLite [7] enable rapid hardware software co-design\nthrough SystemC-based simulation and FPGA execution, significantly reducing the development overhead associated with\ncustom accelerator design. They provide reusable architectural\ntemplates and automated hardware flows for AI acceleration.",
+          "translated": "为设计基于 FPGA 的加速器以支持现代人工智能（AI）工作负载，需要权衡多种相互关联的架构选择，包括计算并行度、分块因子、内存层次组织、数据流策略以及片上资源分配。这些选择共同影响延迟、吞吐量、带宽压力以及 FPGA 资源利用率，使得加速器设计空间探索既昂贵又需要专业知识 [14]。虽然基于 FPGA 的加速器相比专用 ASIC 提供了灵活性和能量效率，但由于架构排列组合众多且优化权衡复杂，识别高性能加速器配置仍是一项重大挑战。现有的方法，如 SECDA [6] 和工具集 SECDA-TFLite [7]，通过基于 SystemC 的仿真和 FPGA 执行实现了快速软硬协同设计，显著降低了定制加速器设计相关的开发开销。它们提供了可复用的架构模板和自动化的硬件流，用于 AI 加速。",
+          "section": "",
+          "bbox": [
+            48.963993072509766,
+            493.2076416015625,
+            300.02197265625,
+            718.8522338867188
+          ]
+        },
+        {
+          "id": "p1-b8",
+          "source_page": 1,
+          "source": "1",
+          "translated": "1",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3204956054688,
+            308.49029541015625,
+            759.2830810546875
+          ]
+        },
+        {
+          "id": "p1-b9",
+          "source_page": 1,
+          "source": "1",
+          "translated": "1",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3204956054688,
+            308.49029541015625,
+            759.2830810546875
+          ]
+        },
+        {
+          "id": "p1-b10",
+          "source_page": 1,
+          "source": "However, the process of exploring optimal accelerator configurations still requires extensive manual design space exploration\n(DSE), iterative tuning, and expert-driven reasoning over hardware trade-offs.\nRecent advances in Large Language Models (LLMs) have\ndemonstrated strong capabilities in reasoning, code generation,\nand structured problem solving across software engineering and systems domains [2], [9]. These capabilities create\nan opportunity to assist or automate hardware accelerator\nexploration by enabling reasoning-guided design refinement\nand workload-aware architectural adaptation. However, applying LLMs to FPGA accelerator DSE remains relatively\nunexplored, particularly in combining LLM reasoning with\nstructured hardware exploration flows and validating generated\naccelerator designs through real FPGA execution.\nIn our previous work [17], we introduced SECDA-DSE,\na framework that integrates LLM-guided reasoning into the\nSECDA ecosystem for FPGA accelerator DSE, and evaluated a\nsingle accelerator design using high-level simulation. SECDA-\nDSE combines a structured DSE Explorer, responsible for generating and evaluating candidate hardware accelerator configurations, with an LLM Stack that performs reasoning-guided\nrefinement using Retrieval-Augmented Generation (RAG),\nChain-of-Thought (CoT) prompting, and parameter-efficient\nfine-tuning. The framework incorporates a feedback-driven\nevaluation loop in which simulation and hardware execution\nmetrics are collected and reused to iteratively improve subsequent decisions, as shown in Figure 1.\nIn this paper, we present SECDA-DSE and extend its evaluation by generating multiple accelerator kernels and performing end-to-end real hardware execution on an FPGA. Specifically, we evaluate generated accelerators for element-wise\nvector multiplication, 2D-convolution, and matrix transpose.\nThe generated designs successfully execute on FPGA hardware and exhibit workload-specific architectural characteristics\nand resource utilization patterns, highlighting the ability of\nthe framework to adapt exploration decisions across different\ncomputational workloads without extensive fine-tuning.\nThis paper makes the following contributions:",
+          "translated": "然而，探索最优加速器配置的过程仍然需要广泛的手动设计空间探索 (DSE)、迭代调优以及基于专家推理的硬件权衡分析。\n近年来，大型语言模型 (LLM) 的进步已证明了其在软件工程和系统领域跨领域推理、代码生成及结构化问题解决方面的强大能力 [2], [9]。这些能力为通过引导推理进行设计细化和工作负载感知的架构适应来辅助或自动化硬件加速器探索提供了机会。然而，将 LLM 应用于 FPGA 加速器 DSE 仍处于相对未探索阶段，特别是在结合 LLM 推理与结构化硬件探索流程，并通过真实 FPGA 执行验证生成的加速器设计方面。\n在我们之前的工作 [17] 中，我们引入了 SECDA-DSE，该框架将 LLM 引导的推理整合到 FPGA 加速器 DSE 的 SECDA 生态系统中，并使用高级仿真评估了一个加速器设计。SECDA-DSE 结合了负责生成和评估候选硬件加速器配置的结构化 DSE 探索器，以及一个 LLM 堆栈，该堆栈利用检索增强生成 (RAG)、思维链 (CoT) 提示和参数高效微调来进行引导推理的细化。该框架包含一个反馈驱动的评估循环，其中仿真和硬件执行指标被收集并重复使用，以迭代改进后续决策，如图 1 所示。\n在本论文中，我们提出了 SECDA-DSE，并扩展了其评估，通过生成多个加速器内核并在 FPGA 上执行端到端真实硬件执行。具体而言，我们评估了生成的加速器在逐元素向量乘法、2D-卷积和矩阵转置上的表现。生成的设计成功在 FPGA 硬件上执行，表现出与工作负载特定的架构特征和资源利用模式，突显了该框架在不进行广泛微调的情况下，在不同计算工作负载之间适应探索决策的能力。\n本文的贡献如下：",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            182.8616485595703,
+            563.03564453125,
+            646.0170288085938
+          ]
+        },
+        {
+          "id": "p1-b11",
+          "source_page": 1,
+          "source": "• We present SECDA-DSE, an LLM-guided framework for\nFPGA accelerator DSE that combines structured exploration, RAG, CoT prompting, fine-tuning, and iterative\nhardware evaluation.",
+          "translated": "• 我们提出了 SECDA-DSE，这是一个面向 FPGA 加速器 DSE 的基于大语言模型（LLM）的框架，该框架结合了结构化探索、检索增强生成（RAG）、思维链（CoT）提示、微调以及迭代硬件评估。",
+          "section": "",
+          "bbox": [
+            321.94000244140625,
+            649.1134643554688,
+            563.0328979492188,
+            694.9420776367188
+          ]
+        },
+        {
+          "id": "p1-b12",
+          "source_page": 1,
+          "source": "• We extend the evaluation of SECDA-DSE from a single\nsimulation-based accelerator design to multiple accelera-",
+          "translated": "• 我们扩展了 SECDA-DSE 的评估范围，从单一基于模拟的加速器设计扩展到多个加速器设计。",
+          "section": "",
+          "bbox": [
+            321.94000244140625,
+            696.9344482421875,
+            563.0326538085938,
+            718.85205078125
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "chunks": [
+        {
+          "id": "p2-b1",
+          "source_page": 2,
+          "source": "tor kernels validated through end-to-end FPGA execution,\nincluding vector multiplication, convolution, and transpose kernels. All generated accelerators passed functional\nvalidation on the FPGA platform, confirming their execution correctness. Representative execution results show\nmeasured latencies of 154 ms for vector multiplication,\n163 ms for 2D convolution, and 238 ms for transpose. The\ngenerated designs also exhibit different resource profiles,\nsuch as 21.82% DSP utilization for vector multiplication\nand 8.85% LUT utilization for transpose.",
+          "translated": "通过端到端 FPGA 执行验证的核，包括向量乘法、卷积和转置核。所有生成的加速器在 FPGA 平台上通过了功能验证，确认了其执行正确性。代表性执行结果显示，向量乘法的测量延迟为 154 ms，2D 卷积为 163 ms，转置为 238 ms。生成的设计还表现出不同的资源配置，例如向量乘法的 DSP 利用率为 21.82%，转置的 LUT 利用率为 8.85%。",
+          "section": "",
+          "bbox": [
+            68.98600006103516,
+            51.35444641113281,
+            300.01873779296875,
+            168.91415405273438
+          ]
+        },
+        {
+          "id": "p2-b2",
+          "source_page": 2,
+          "source": "II. BACKGROUND AND RELATED WORK",
+          "translated": "第二章 背景与相关工作",
+          "section": "",
+          "bbox": [
+            88.91500091552734,
+            177.90052795410156,
+            260.0787048339844,
+            187.86312866210938
+          ]
+        },
+        {
+          "id": "p2-b3",
+          "source_page": 2,
+          "source": "A. FPGA Accelerator Co-Design",
+          "translated": "A. FPGA 加速器协同设计",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            193.01065063476562,
+            185.0032958984375,
+            202.97325134277344
+          ]
+        },
+        {
+          "id": "p2-b4",
+          "source_page": 2,
+          "source": "FPGA-based accelerators have become an increasingly important platform for deploying modern AI workloads due\nto their flexibility, reconfigurability, and ability to provide\nenergy-efficient computation across diverse applications [11].\nHowever, developing custom FPGA accelerators remains a\ncomplex process involving hardware-software co-design, hardware verification, high-level synthesis (HLS), and iterative\nperformance optimization [5].\nTo shorten this accelerator design process, the SECDA\nmethodology [6] was introduced to simplify accelerator development by enabling rapid hardware-software co-design using\nSystemC-based simulation and FPGA execution flows. The\nSECDA-TFLite [7] toolkit further extended this ecosystem by\nenabling TensorFlow Lite-based AI accelerator development\nand deployment using reusable architectural templates and\nautomated hardware generation flows. More recently, SECDA-\nLLM [8] explored the integration of Large Language Models\n(LLMs) within the SECDA ecosystem to assist accelerator\ndevelopment workflows.\nWhile these frameworks significantly reduce development\noverhead and improve accessibility of FPGA accelerator design, the exploration of accelerator configurations and hardware optimization strategies still largely depends on manual\nDSE, requiring expert knowledge to reason over architectural\nand hardware constraints.",
+          "translated": "基于FPGA的加速器因其灵活性、可重构性以及跨不同应用提供高效能计算的能力，已成为部署现代AI工作负载的重要平台 [11]。然而，开发定制化的FPGA加速器仍是一个涉及硬件 - 软件协同设计、硬件验证、高级综合（HLS）以及迭代性能优化的复杂过程 [5]。为了缩短加速器设计周期，SECDA方法论 [6] 被引入以简化加速器开发，通过基于SystemC的仿真和FPGA执行流程实现快速硬件 - 软件协同设计。SECDA-TFLite [7] 工具包进一步扩展了这一生态系统，利用可复用的架构模板和自动化硬件生成流程，支持基于TensorFlow Lite的AI加速器开发及部署。最近，SECDA-LLM [8] 探索了在SECDA生态系统中集成大型语言模型（LLMs），以协助加速器开发工作流。尽管这些框架显著降低了开发开销并提高了FPGA加速器设计的可访问性，但加速器配置和硬件优化策略的探索仍很大程度上依赖于手动DSE，需要专家知识来推理架构和硬件约束。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            208.3885040283203,
+            300.02197265625,
+            505.3389587402344
+          ]
+        },
+        {
+          "id": "p2-b5",
+          "source_page": 2,
+          "source": "B. DSE for FPGA Accelerators",
+          "translated": "B. DSE 用于 FPGA 加速器",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            514.1514282226562,
+            178.98593139648438,
+            524.1140747070312
+          ]
+        },
+        {
+          "id": "p2-b6",
+          "source_page": 2,
+          "source": "DSE is a widely used approach for identifying efficient\nhardware configurations under workload and device-specific\nconstraints. Existing DSE methodologies for FPGAs commonly rely on exhaustive parameter sweeps, heuristic search\nmethods, bayesian optimization, or techniques such as genetic\nalgorithms to explore architectural parameter spaces [1], [16].\nThese approaches have proven their effectiveness in optimizing metrics such as latency, throughput, power consumption, and resource utilization. However, traditional DSE methods primarily operate over structured parameter spaces and\noften lack the ability to reason semantically about workload\nbehavior, architectural patterns, or implementation trade-offs.\nAlso, as the complexity of the accelerator increases, exhaustive\nexploration becomes computationally expensive due to the\ngrowing number of design permutations and hardware evaluation cycles [20].",
+          "translated": "DSE 是一种广泛使用的用于在负载和设备特定约束下识别高效硬件配置的方法。现有的 FPGA DSE 方法通常依赖于穷举参数扫描、启发式搜索、贝叶斯优化或遗传算法等技术来探索架构参数空间 [1], [16]。这些方法已被证明在优化延迟、吞吐量、功耗和资源利用率等指标方面有效。然而，传统的 DSE 方法主要运行在结构化参数空间上，往往缺乏对负载行为、架构模式或实现权衡进行语义推理的能力。此外，随着加速器复杂度的增加，穷举探索变得计算昂贵，因为设计组合数和硬件评估周期随之增长 [20]。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            529.5303344726562,
+            300.02191162109375,
+            718.8519287109375
+          ]
+        },
+        {
+          "id": "p2-b7",
+          "source_page": 2,
+          "source": "2",
+          "translated": "2",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3204956054688,
+            308.49029541015625,
+            759.2830810546875
+          ]
+        },
+        {
+          "id": "p2-b8",
+          "source_page": 2,
+          "source": "2",
+          "translated": "2",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3204956054688,
+            308.49029541015625,
+            759.2830810546875
+          ]
+        },
+        {
+          "id": "p2-b9",
+          "source_page": 2,
+          "source": "SECDA-DSE [17] provides an approach in which structured\nparameter exploration is augmented with an LLM-guided reasoning layer that can use prior hardware knowledge, retrieved\ndesign context, and evaluation feedback to refine accelerator\nconfigurations.",
+          "translated": "SECDA-DSE [17] 提供了一种方法，该方法将结构化参数探索与一个由大语言模型引导的推理层相结合，该层可利用先验硬件知识、检索的设计上下文以及评估反馈来优化加速器配置。",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            51.35536193847656,
+            563.0355224609375,
+            109.13803100585938
+          ]
+        },
+        {
+          "id": "p2-b10",
+          "source_page": 2,
+          "source": "C. LLMs for Hardware and Systems Design",
+          "translated": "C. 面向硬件与系统设计的生成式语言模型",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            118.81057739257812,
+            493.3371276855469,
+            128.77317810058594
+          ]
+        },
+        {
+          "id": "p2-b11",
+          "source_page": 2,
+          "source": "Recent advances in LLMs have motivated their use as\nassistants for engineering tasks that combine code generation,\ntool interaction, and structured decision making. These capabilities have motivated growing interest in applying LLMs to\nhardware and system design workflows, including RTL generation, HLS assistance, compiler optimization, and architecture\nexploration [12], [13], [22].\nSeveral recent works have explored the use of LLMs\nfor generating hardware descriptions or assisting accelerator\ndevelopment [3], [4], [18]. Approaches such as RAG and\nCoT prompting also improve reasoning quality and contextual understanding for complex engineering tasks. In parallel,\nparameter-efficient fine-tuning techniques such as Low-Rank\nAdaptation (LoRA) [10] enable adaptation of LLMs without\nrequiring full model retraining.\nDespite these advances, existing work largely focuses on\nisolated code generation tasks or standalone hardware synthesis assistance. Limited work has explored the integration of LLM-guided reasoning within structured FPGA DSE\nworkflows that incorporate a retrieval-based context, iterative\nevaluation feedback, and real hardware execution.\nIn contrast, SECDA-DSE integrates structured design exploration, grounded retrieval reasoning, evaluation feedback,\nand hardware-aware refinement within a unified accelerator\nco-design framework. By combining SECDA-based hardware\nevaluation with LLM-guided reasoning, SECDA-DSE move\ntowards adaptive and automated accelerator design workflows.",
+          "translated": "最近 LLM 的进展激发了将其用作结合代码生成、工具交互和结构化决策的辅助工程师任务的动机。这些能力促使人们更关注将 LLM 应用于硬件和系统设计工作流，包括 RTL 生成、HLS 辅助、编译器优化和架构探索 [12], [13], [22]。\n近期的一些工作探索了利用 LLM 生成硬件描述或协助加速器开发 [3], [4], [18]。诸如 RAG 和 CoT 提示等方法也提高了复杂工程任务的推理质量和上下文理解能力。同时，参数高效的微调技术，如低秩适应（LoRA）[10]，使得无需完整模型重新训练即可对 LLM 进行适应。\n尽管取得了这些进展，现有工作大多集中于孤立的代码生成任务或独立的硬件综合辅助。有限的工作探索了在整合基于检索的上下文的结构化 FPGA DSE 工作流中引入引导 LLM 推理。\n相比之下，SECDA-DSE 将结构化设计探索、基于检索的推理、评估反馈和硬件感知细化整合到一个统一的加速器协同设计框架中。通过将基于 SECDA 的硬件评估与引导 LLM 推理相结合，SECDA-DSE 向自适应和自动化的加速器设计工作流迈进。",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            134.54347229003906,
+            563.03564453125,
+            455.7391052246094
+          ]
+        },
+        {
+          "id": "p2-b12",
+          "source_page": 2,
+          "source": "III. SECDA-DSE",
+          "translated": "III. SECDA-DSE",
+          "section": "",
+          "bbox": [
+            398.6080017089844,
+            465.5854797363281,
+            476.4060363769531,
+            475.548095703125
+          ]
+        },
+        {
+          "id": "p2-b13",
+          "source_page": 2,
+          "source": "SECDA-DSE extends the SECDA ecosystem by introducing\nan LLM-guided framework for accelerator DSE. The framework combines a structured DSE with reasoning-guided refinement to iteratively generate, evaluate, and improve accelerator\nconfigurations for target workloads and FPGA platforms.\nThe SECDA-DSE workflow is shown in Figure 1. It takes as\ninput: (i) a target workload (e.g., CNNs, DNNs); (ii) a target\nFPGA device; and (iii) architectural directives that constrain\nor guide architecture exploration, such as tiling parameters,\ncompute parallelism, and memory hierarchy organization.\nBased on these inputs, SECDA-DSE generates SECDA native\naccelerator designs, evaluates them through simulation and\nhardware execution flows, and stores the resulting hardware\ndatapoints for future refinement iterations.\nUnlike\nunconstrained\nhardware generation\napproaches,\nSECDA-DSE operates within the SECDA ecosystem using template-constrained accelerator generation. While constrained limits exploration to SECDA-compliant architectural\npatterns, it enables the reliable generation of synthesizable and\nexecutable accelerators while still allowing the LLM Stack",
+          "translated": "SECDA-DSE 通过引入面向加速器 DSE 的 LLM 引导框架，扩展了 SECDA 生态系统。该框架结合了结构化 DSE 与推理引导的细化，以迭代生成、评估和改进针对目标工作负载和 FPGA 平台的加速器配置。SECDA-DSE 工作流程如图 1 所示。其输入包括：(i) 目标工作负载（例如 CNN、DNN）；(ii) 目标 FPGA 设备；以及 (iii) 约束或引导架构探索的架构指令，例如平铺参数、计算并行度和内存层次组织。基于这些输入，SECDA-DSE 生成 SECDA 原生加速器设计，并通过仿真和硬件执行流程进行评估，并将结果硬件数据点存储以待后续细化迭代。与不受约束的硬件生成方法不同，SECDA-DSE 在 SECDA 生态系统中运行，采用模板约束加速器生成。虽然约束限制了探索范围至 SECDA 合规的架构模式，但它仍能可靠地生成可综合和可执行的加速器，同时允许 LLM Stack",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            481.4754943847656,
+            563.03564453125,
+            718.85205078125
+          ]
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "chunks": [
+        {
+          "id": "p3-b1",
+          "source_page": 3,
+          "source": "Fig. 1.\nSECDA-DSE workflow showing the interaction between the DSE\nExplorer, LLM Stack, and Evaluation Module.",
+          "translated": "图 1. 展示 DSE 探索器、LLM 堆栈与评估模块之间相互作用的 SECDA-DSE 工作流程。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            229.381591796875,
+            300.0220947265625,
+            246.31866455078125
+          ]
+        },
+        {
+          "id": "p3-b2",
+          "source_page": 3,
+          "source": "to explore a large design space encompassing compute parallelism, memory organization, and dataflow configurations.\nFurthermore, the framework iteratively refines generated designs by reasoning about errors identified in earlier iterations.",
+          "translated": "探索涵盖计算并行性、内存组织和数据流配置的广阔设计空间。此外，该框架通过推理先前迭代中识别出的错误，迭代地改进生成的设计。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            269.2044677734375,
+            300.02154541015625,
+            315.0330505371094
+          ]
+        },
+        {
+          "id": "p3-b3",
+          "source_page": 3,
+          "source": "A. DSE Explorer",
+          "translated": "A. DSE 探索器",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            324.0755920410156,
+            119.31987762451172,
+            334.0381774902344
+          ]
+        },
+        {
+          "id": "p3-b4",
+          "source_page": 3,
+          "source": "The DSE Explorer is responsible for structured exploration\nof the accelerator design space. Its primary role is to generate candidate accelerator configurations under workload and\nFPGA-specific constraints.\nThe DSE Explorer operates by generating permutations of\narchitectural parameters, including compute unit dimensions,\ntiling strategies, buffer allocations, and dataflow configurations. These parameter sets are instantiated into SECDA-\ncompliant accelerator templates, enabling integration with\nexisting SECDA simulation and FPGA execution flows. Each\ngenerated accelerator configuration produces an individual\ndesign run consisting of the accelerator description, generated\nsource files, HLS outputs, and FPGA execution artifacts.\nThe resulting hardware design is evaluated using SECDA-\nbased simulation and downstream synthesis flows to collect\nperformance metrics including execution latency, resource\nutilization, and data movement costs.\nThese evaluation outputs are stored as hardware datapoints\nthat are later re-used to fine-tune the LLM Stack and guide\nsubsequent refinement iterations. By combining structured parameter exploration with evaluation-driven feedback, the DSE\nExplorer enables SECDA-DSE to navigate large accelerator\ndesign spaces more efficiently than exhaustive exploration\napproaches.",
+          "translated": "DSE Explorer 负责加速器设计空间的结构化探索。其主要职责是在工作负载和 FPGA 特定约束下生成候选加速器配置。\nDSE Explorer 通过生成架构参数（包括计算单元尺寸、分块策略、缓冲区分配和数据流配置）的排列组合来运作。这些参数集被实例化为符合 SECDA 规范的加速器模板，从而能够与现有的 SECDA 仿真和 FPGA 执行流程集成。\n每个生成的加速器配置都会产生一个独立的加速器设计运行，包含加速器描述、生成的源文件、HLS 输出和 FPGA 执行 artifacts。\n基于 SECDA 的仿真和下游综合流程对 resulting hardware design 进行评估，以收集执行延迟、资源利用率和数据移动成本等性能指标。\n这些评估输出以硬件数据点形式存储，随后被重新用于微调 LLM Stack 并指导后续的精炼迭代。通过结合结构化参数探索与评估驱动的反馈，DSE Explorer 使 SECDA-DSE 能够比穷举探索方法更高效地导航大型加速器设计空间。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            339.5484619140625,
+            300.02191162109375,
+            624.597900390625
+          ]
+        },
+        {
+          "id": "p3-b5",
+          "source_page": 3,
+          "source": "B. LLM Stack",
+          "translated": "B. LLM 栈",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            633.6404418945312,
+            106.76699829101562,
+            643.6030883789062
+          ]
+        },
+        {
+          "id": "p3-b6",
+          "source_page": 3,
+          "source": "The LLM Stack acts as the reasoning and orchestration\nlayer within SECDA-DSE. Its role is to analyze the generated\naccelerator configurations, reason about hardware trade-offs,\nand guide exploration refinement across iterations. It incorporates RAG, CoT prompting, and parameter-efficient finetuning to provide workload-aware accelerator design genera-",
+          "translated": "SECDA-DSE 内部的 LLM 栈充当推理与编排层。其作用是对生成的加速器配置进行分析，权衡硬件间的权衡，并在迭代过程中引导探索的细化。它集成了 RAG、CoT 提示词以及参数高效微调，以提供工作负载感知的加速器设计生成。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            649.11328125,
+            300.02191162109375,
+            718.8518676757812
+          ]
+        },
+        {
+          "id": "p3-b7",
+          "source_page": 3,
+          "source": "3",
+          "translated": "3",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3193359375,
+            308.49029541015625,
+            759.2819213867188
+          ]
+        },
+        {
+          "id": "p3-b8",
+          "source_page": 3,
+          "source": "3",
+          "translated": "3",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3193359375,
+            308.49029541015625,
+            759.2819213867188
+          ]
+        },
+        {
+          "id": "p3-b9",
+          "source_page": 3,
+          "source": "Fig. 2. Overview of LLM Stack Architecture.",
+          "translated": "图 2. 大语言模型架构概览。",
+          "section": "",
+          "bbox": [
+            361.3890075683594,
+            203.80157470703125,
+            513.6259155273438,
+            211.77166748046875
+          ]
+        },
+        {
+          "id": "p3-b10",
+          "source_page": 3,
+          "source": "tion. Figure 2 provides a high-level overview of the complete\nLLM Stack and interaction between components and across\nthe modules.\n1) Retrieval-Augmented Generation: The RAG module enables the LLM Stack to retrieve contextual information from\na vectorized SECDA knowledge-base consisting of SECDA-\nTFLite source code, architectural templates, API-level context,\nand previously evaluated hardware datapoints. Rather than\nexposing the complete SECDA codebase or full hardware logs\nduring each iteration, the RAG module retrieves only the most\nrelevant code fragments and hardware summaries associated\nwith the current exploration step. We employ a graph-based\nretrieval approach to efficiently identify relevant code context,\nusing fuzzy matching on code comments to guide navigation\nacross graph nodes. This method reduced retrieval overhead\ncompared to standard nearest-neighbor retrieval approaches\nwhile improving contextual relevance during generation.\nThis retrieval-based approach enables SECDA-DSE to\nmaintain manageable context sizes while still providing sufficient architectural context for refinement. The retrieved information includes workload characteristics, prior accelerator\nconfigurations, hardware utilization summaries, and evaluation\noutcomes, before recommending new design configurations.\n2) Chain-of-Thought Prompting and Fine-Tuning: SECDA-\nDSE employs CoT prompting to encourage structured multistep reasoning during accelerator exploration. CoT prompts\nenable the LLM Stack to reason about workload behavior,\nhardware constraints, memory organization, and compute parallelism before generating candidate architectural refinements.\nFor model adaptation, SECDA-DSE uses parameter-efficient\nfine-tuning with LoRA [10]. The fine-tuning dataset is built\nusing previously explored accelerator configurations and their\nassociated hardware evaluation outcomes generated via DSE-\nExplorer, with a human-in-the-loop for ensuring correctness.\nEach hardware datapoint consists of workload and FPGA\ncontext, generated architectural configuration, simulation and\nexecution success status, execution latency, and resource utilization metrics. These datapoints enable the LLM Stack to\niteratively adapt toward generating configurations that are\nfeasible, performance-aware, and target-device-aware.",
+          "translated": "图 2 提供了完整 LLM 栈的概览，以及各组件和模块之间的交互关系。\n1) 检索增强生成：RAG 模块使 LLM 栈能够从包含 SECDA-TFLite 源代码、架构模板、API 级上下文以及先前评估硬件数据点的向量化 SECDA 知识库中检索上下文信息。与每次迭代都暴露完整的 SECDA 代码库或完整硬件日志不同，RAG 模块仅检索与当前探索步骤最相关的代码片段和硬件摘要。我们采用基于图的方法来高效地识别相关代码上下文，利用对代码注释的模糊匹配来引导在图节点间的导航。该方法相比标准最近邻检索方法降低了检索开销，同时提高了生成过程中的上下文相关性。这种基于检索的方法使 SECDA-DSE 能够在保持可控上下文大小的同时，仍为细化提供足够的架构上下文。检索到的信息包括工作负载特征、先前加速器配置、硬件利用率摘要以及评估结果，在推荐新设计配置之前。\n2) 思维链提示与微调：SECDA-DSE 采用思维链提示以鼓励加速器探索过程中的结构化多步推理。思维链提示使 LLM 栈能够在生成候选架构细化之前，对工作负载行为、硬件约束、内存组织以及计算并行性进行推理。\n对于模型适应，SECDA-DSE 使用基于 LoRA 的参数高效微调 [10]。微调数据集是使用通过 DSE-Explorer 生成的先前探索加速器配置及其关联硬件评估结果构建的，并包含人工监督以确保正确性。每个硬件数据点包含工作负载和 FPGA 上下文、生成的架构配置、仿真和执行成功状态、执行延迟以及资源利用率指标。这些数据点使 LLM 栈能够迭代地适应以生成可行、性能感知且针对目标设备的设计配置。",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            237.00550842285156,
+            563.0357055664062,
+            718.8519287109375
+          ]
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "chunks": [
+        {
+          "id": "p4-b1",
+          "source_page": 4,
+          "source": "C. Evaluation and Feedback Loop",
+          "translated": "C. 评估与反馈循环",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            51.18056869506836,
+            190.4727325439453,
+            61.14316940307617
+          ]
+        },
+        {
+          "id": "p4-b2",
+          "source_page": 4,
+          "source": "The Evaluation Module is responsible for validating generated accelerator designs and collecting feedback used for\niterative refinement. The workflow begins with a SECDA-\nbased SystemC simulation to verify functional correctness and\ncollect early-stage performance estimates. Generated accelerator designs are then passed through HLS and once succeed\ngo through FPGA execution flows. The collected evaluation\nmetrics include execution latency, FPGA resource utilization,\nDMA transfer characteristics, data movement costs, and hardware execution validation. These results are stored within the\nSECDA-DSE hardware datapoint database and reused during\nsubsequent exploration iterations.\nTo reduce invalid accelerator proposals, SECDA-DSE constrains generation using SECDA native architectural templates and device-aware parameter ranges rather than relying\non unconstrained free-form hardware generation. Candidate\ndesigns that fail simulation, violate resource constraints, or\nfail downstream synthesis flows are rejected and logged as\nnegative datapoints, which are again fed back as a negative\nreinforcement to the LLM to reason and correct.\nThe iterative interaction between the DSE Explorer, LLM\nStack, and Evaluation Module enables SECDA-DSE to repeatedly refine accelerator exploration decisions while leveraging\nprior hardware evaluation knowledge across workloads and\nFPGA platforms.",
+          "translated": "评估模块负责验证生成的加速器设计并收集用于迭代改进的反馈。流程始于基于 SECDA 的系统 C 仿真，以验证功能正确性并收集早期性能估算。生成的加速器设计随后通过 HLS 处理，一旦成功则进入 FPGA 执行流程。收集到的评估指标包括执行延迟、FPGA 资源利用率、DMA 传输特性、数据移动成本以及硬件执行验证。这些结果存储于 SECDA-DSE 硬件数据点数据库中，并在后续探索迭代中重复使用。\n为减少无效加速器提案，SECDA-DSE 利用 SECDA 原生架构模板和设备感知参数范围对生成进行约束，而非依赖无约束的自由形式硬件生成。在仿真失败、违反资源约束或下游综合流程失败的设计将被拒绝并记录为负数据点，这些负反馈再次作为负强化信号传递给 LLM 以进行推理和修正。\nDSE 探索器、LLM 堆栈与评估模块之间的迭代交互使 SECDA-DSE 能够反复优化加速器探索决策，同时利用跨工作负载和 FPGA 平台的先前硬件评估知识。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            66.36744689941406,
+            300.0219421386719,
+            363.0931701660156
+          ]
+        },
+        {
+          "id": "p4-b3",
+          "source_page": 4,
+          "source": "IV. EVALUATION",
+          "translated": "IV. 评估",
+          "section": "",
+          "bbox": [
+            137.8209991455078,
+            371.32855224609375,
+            211.17172241210938,
+            381.2911682128906
+          ]
+        },
+        {
+          "id": "p4-b4",
+          "source_page": 4,
+          "source": "To extend the evaluation of SECDA-DSE, we generated and\nevaluated three accelerator workloads: element-wise vector\nmultiplication, 2D convolution, and matrix transpose. These\nworkloads were intentionally selected to represent different\naccelerator execution characteristics, including arithmetic intensive computation, convolution-oriented spatial compute,\nand memory movement dominated execution patterns. The\nprompts used for generating these accelerator designs are\nprovided in the Appendix.\nThe SECDA-DSE workflow begins with a natural language\naccelerator specification provided by the user. This prompt is\nprocessed through the LLM Stack, where the RAG module retrieves the relevant SECDA implementation context, architectural templates, and previously collected hardware datapoints\nfrom the vectorized knowledge-base. The retrieved context is\nthen combined with CoT prompting to generate a structured\naccelerator generation prompt enriched with SECDA-specific\narchitectural guidance.\nUsing this enriched context, SECDA-DSE generates native SystemC accelerator designs together with the required\nSECDA integration files. In the current implementation, the\ngenerated designs are passed through a human-in-the-loop\nevaluation workflow using the SECDA toolkit. The generated\naccelerators are first validated using HLS, and the designs that\nsuccessfully pass HLS are then evaluated through downstream\nlogic synthesis and FPGA execution flows.\nThe\nevaluation\nwas\nperformed\nusing\nVivado\nHLS\n2019.2 [19] targeting a Xilinx Zynq-7000 FPGA plat-",
+          "translated": "为了扩展对 SECDA-DSE 的评估，我们生成了并评估了三种加速器工作负载：逐元素向量乘法、2D 卷积和矩阵转置。这些工作负载有意选择以代表不同的加速器执行特性，包括计算密集型运算、卷积导向的空间计算，以及以内存移动为主导的执行模式。用于生成这些加速器设计的提示词在附录中提供。\nSECDA-DSE 工作流始于用户提供的自然语言加速器规范。该提示词通过 LLM Stack 进行处理，其中 RAG 模块检索相关的 SECDA 实现上下文、架构模板以及从向量化知识库中收集的先前硬件数据点。检索到的上下文随后与 CoT 提示词结合，生成一个结构化的加速器生成提示词，并包含 SECDA 特定的架构指导。\n使用这种增强的上下文，SECDA-DSE 生成原生 SystemC 加速器设计以及所需的 SECDA 集成文件。在当前实现中，生成的设计通过 SECDA 工具包使用人机回环评估流程进行传递。生成的加速器首先使用 HLS 进行验证，然后对通过 HLS 验证的设计进行下游逻辑综合和 FPGA 执行流程评估。\n评估使用 Vivado HLS 2019.2 [19] 针对 Xilinx Zynq-7000 FPGA 平台进行。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            386.341552734375,
+            300.0219421386719,
+            718.85205078125
+          ]
+        },
+        {
+          "id": "p4-b5",
+          "source_page": 4,
+          "source": "4",
+          "translated": "4",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3192138671875,
+            308.49029541015625,
+            759.2817993164062
+          ]
+        },
+        {
+          "id": "p4-b6",
+          "source_page": 4,
+          "source": "4",
+          "translated": "4",
+          "section": "",
+          "bbox": [
+            303.5090026855469,
+            749.3192138671875,
+            308.49029541015625,
+            759.2817993164062
+          ]
+        },
+        {
+          "id": "p4-b7",
+          "source_page": 4,
+          "source": "TABLE I\nFPGA EXECUTION AND RESOURCE UTILIZATION COMPARISON FOR\nGENERATED ACCELERATOR DESIGNS.",
+          "translated": "表 I\n生成加速器设计执行与资源利用比较。",
+          "section": "",
+          "bbox": [
+            323.6559753417969,
+            52.866573333740234,
+            551.3623657226562,
+            78.7686767578125
+          ]
+        },
+        {
+          "id": "p4-b8",
+          "source_page": 4,
+          "source": "Metric\n2D Conv\nVMUL\nTranspose",
+          "translated": "指标\n2D 卷积\nVMUL\n转置",
+          "section": "",
+          "bbox": [
+            330.40899658203125,
+            88.58878326416016,
+            541.875244140625,
+            96.55888366699219
+          ]
+        },
+        {
+          "id": "p4-b9",
+          "source_page": 4,
+          "source": "Validation\nPASSED\nPASSED\nPASSED\nLatency (ms)\n163\n135\n238\nHWC cycles (1/2/3)\n1251/76/1250 52/26/51 393/311/387",
+          "translated": "验证\n通过\n通过\n通过\n延迟（毫秒）\n163\n135\n238\n硬件到存储周期（1/2/3）\n1251/76/1250 52/26/51 393/311/387",
+          "section": "",
+          "bbox": [
+            330.40899658203125,
+            100.91558074951172,
+            544.6048583984375,
+            129.40863037109375
+          ]
+        },
+        {
+          "id": "p4-b10",
+          "source_page": 4,
+          "source": "DMA recv size (bytes)\n256\n64\n512\nDMA send size (bytes)\n268\n136\n524\nDMA recv speed (MB/s)\n17.07\n4.57\n13.47\nDMA send speed (MB/s)\n38.29\n19.43\n30.82\nDMA recv wait (ms)\n15\n14\n38\nDMA send wait (ms)\n7\n7\n17",
+          "translated": "DMA 接收大小（字节）\n256\n64\n512\nDMA 发送大小（字节）\n268\n136\n524\nDMA 接收速度（MB/s）\n17.07\n4.57\n13.47\nDMA 发送速度（MB/s）\n38.29\n19.43\n30.82\nDMA 接收等待时间（毫秒）\n15\n14\n38\nDMA 发送等待时间（毫秒）\n7\n7\n17",
+          "section": "",
+          "bbox": [
+            330.40899658203125,
+            133.69256591796875,
+            533.4227294921875,
+            192.97064208984375
+          ]
+        },
+        {
+          "id": "p4-b11",
+          "source_page": 4,
+          "source": "BRAM utilization (%)\n2.50\n3.57\n2.86\nDSP utilization (%)\n1.36\n21.82\n5.45\nLUT utilization (%)\n6.64\n8.23\n8.85\nFF utilization (%)\n4.30\n6.02\n5.84",
+          "translated": "BRAM 利用率 (%)\n2.50\n3.57\n2.86\nDSP 利用率 (%)\n1.36\n21.82\n5.45\nLUT 利用率 (%)\n6.64\n8.23\n8.85\nFF 利用率 (%)\n4.30\n6.02\n5.84",
+          "section": "",
+          "bbox": [
+            330.40899658203125,
+            197.25457763671875,
+            531.4296875,
+            236.0096435546875
+          ]
+        },
+        {
+          "id": "p4-b12",
+          "source_page": 4,
+          "source": "form (xc7z020-clg400-1). The LLM Stack used TinyL-\nlama [21], a lightweight 1.1B parameter model deployed\nlocally through Ollama [15]. Initially, the LLM was only\nfine-tuned using hardware datapoints generated from matrix\naddition and matrix multiplication accelerator workloads.\nTable I summarizes the hardware execution and FPGA\nutilization characteristics for the generated workloads. The primary objective of this evaluation was to validate SECDA-DSE\nacross multiple accelerator workloads through the complete\nhardware generation workflow, including HLS, logic synthesis, and FPGA execution. The correctness of the generated\naccelerator designs is validated by performing an elementwise comparison between the outputs produced by the FPGA\nand reference results generated by a CPU-based software\nimplementation. At this stage, the focus is on end-to-end\nhardware execution rather than producing fully optimized\naccelerator implementations. As discussed in more detail in\nSection V, subsequent iterations of SECDA-DSE will focus\non performance-optimized accelerator designs.\nDespite being generated from natural language specifications, the produced accelerator designs were executable without requiring manual modification of the generated accelerator\nlogic. The generated workloads exhibited distinct hardware\ncharacteristics depending on the computational structure of\nthe workload. For example, vector multiplication workload\nemphasized arithmetic execution and parallel compute behavior, resulting in higher DSP utilization (21.82%) compared to\nthe convolution (1.36%) and transpose (5.45%) accelerators.\nWhile the transpose workload demonstrated a more memory\nmovement dominated execution pattern with increased DMA\ntransfer sizes and higher FPGA logic utilization (8.85% LUT\nusage).\nUsing hardware counter (HWC) cycles and DMA profiling\nmetrics, SECDA-DSE identifies bottlenecks within generated\naccelerator designs and uses this information during iterative\nrefinement. HWC1 measures data loading wait cycles, HWC2\ncaptures computation time, and HWC3 records write-back\ncycles. The 2D convolution accelerator demonstrated substan-",
+          "translated": "（xc7z020-clg400-1）。LLM Stack 使用了 TinyLlama [21]，这是一个参数数量为 1.1B 的轻量级模型，通过 Ollama [15] 本地部署。最初，LLM 仅使用由矩阵加法与矩阵乘法加速器工作负载生成的硬件数据点进行了微调。表 I 总结了生成工作负载的硬件执行和 FPGA 利用特性。本次评估的主要目标是在完整的硬件生成工作流中，包括 HLS、逻辑综合和 FPGA 执行，验证 SECDA-DSE 在多种加速器工作负载上的正确性。生成的加速器设计正确性通过执行 FPGA 输出与基于 CPU 的软件实现生成的参考结果之间的逐元素比较来验证。在此阶段，重点在于端到端的硬件执行，而非产生完全优化的加速器实现。如 V 节所述，后续 SECDA-DSE 迭代将专注于性能优化的加速器设计。尽管生成的加速器设计源自自然语言规格，但无需手动修改生成的加速器逻辑即可执行。生成的工作负载表现出不同的硬件特性，取决于工作负载的计算结构。例如，向量乘法工作负载强调算术执行和并行计算行为，导致 DSP 利用率更高（21.82%），而卷积（1.36%）和转置（5.45%）加速器利用率较低。转置工作负载表现出更以内存移动为主的执行模式，伴随着增大的 DMA 传输大小和更高的 FPGA 逻辑利用率（8.85% LUT 使用）。使用硬件计数器（HWC）周期和 DMA 分析指标，SECDA-DSE 识别生成的加速器设计中的瓶颈，并利用此信息进行迭代优化。HWC1 测量数据加载等待周期，HWC2 捕获计算时间，HWC3 记录写回周期。2D 卷积加速器表现出显著...",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            262.7684020996094,
+            563.035888671875,
+            718.851806640625
+          ]
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "chunks": [
+        {
+          "id": "p5-b1",
+          "source_page": 5,
+          "source": "tially higher cycle counts (1251/76/1250) compared to the\nvector multiplication (52/26/51) due to the increased buffering and data reuse complexity, while the transpose accelerator\nshowed intermediate execution complexity (393/311/387) because of runtime matrix reorganization overheads. Similarly,\nthe transpose workload required the largest DMA transfers\n(512 receive bytes and 524 send bytes), reflecting its memorycentric execution pattern, whereas vector multiplication emphasized arithmetic throughput with smaller transfers. These\nprofiling metrics are stored as hardware datapoints and reused\nby the LLM Stack during subsequent refinement iterations.\nSECDA-DSE generated these accelerator designs using a\nrelatively small 1.1B parameter model with only limited initial\nfine-tuning datapoints. Despite the constrained training setup,\nthe framework successfully generated FPGA executable accelerator designs across multiple workload types while maintaining SECDA compatibility and valid FPGA execution flows.\nThe three generated accelerator workloads also exhibited\ndifferent convergence behaviors during iterative refinement.\nThe vector multiplication required four iterative refinement\ncycles before producing a valid FPGA executable design. In\ncontrast, the 2D convolution accelerator successfully generated\na valid design in a single generation cycle. The transpose\naccelerator required nine refinement cycles overall, where the\nfirst two iterations produced an HLS synthesizable design\nwhile an additional seven iterations were required to successfully complete downstream logic synthesis and FPGA\nexecution. Throughout these iterations, human intervention\nwas restricted to operational tasks required by the SECDA\nvalidation workflow, such as transferring generated source\nfiles, verifying execution paths and running evaluation scripts\nto collect hardware metrics. The generated accelerator designs\nwere not manually modified at any stage.\nThese results provide early evidence that combining structured DSE, retrieval-grounded reasoning, and iterative hardware evaluation can enable adaptive accelerator generation\nworkflows capable of handling diverse workload characteristics while reducing the manual effort traditionally required\nduring FPGA accelerator development.",
+          "translated": "部分更高的循环计数（1251/76/1250）与向量乘法（52/26/51）相比，这是由于增大的缓冲和数据重用复杂性所致，而转置加速器则表现出中间执行复杂性（393/311/387），这是由于运行时矩阵重组开销导致的。同样，转置工作负载需要最大的 DMA 传输（512 接收字节和 524 发送字节），反映了其内存中心化的执行模式，而向量乘法则强调了算术吞吐量，传输量较小。这些 profiling 指标作为硬件数据点存储，并在后续迭代中由 LLM Stack 重复使用。\nSECDA-DSE 使用一个相对较小的 1.1B 参数模型以及有限的初始微调数据点生成了这些加速器设计。尽管训练设置受限，该框架成功生成了多种工作负载类型的 FPGA 可执行加速器设计，同时保持了 SECDA 兼容性和有效的 FPGA 执行流程。\n生成的三个加速器工作负载在迭代细化过程中表现出不同的收敛行为。向量乘法需要四个迭代细化循环才能产生有效的 FPGA 可执行设计。相比之下，2D 卷积加速器成功在单个生成循环中产生了有效设计。转置加速器总共需要九个细化循环，其中前两次迭代产生了 HLS 综合可执行设计，而后续还需要七次迭代才能成功完成下游逻辑综合和 FPGA 执行。在这些迭代过程中，人类干预仅限于 SECDA 验证工作流所需的操作任务，例如转移生成的源文件、验证执行路径以及运行评估脚本以收集硬件指标。生成的加速器设计在任何阶段均未手动修改。\n这些结果提供了早期证据，表明结合结构化 DSE、检索导向推理和迭代硬件评估可以启用能够处理多样化工作负载特征的自适应加速器生成工作流，同时减少 FPGA 加速器开发中传统上所需的繁琐人工工作。",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            51.12388610839844,
+            300.02203369140625,
+            515.9729614257812
+          ]
+        },
+        {
+          "id": "p5-b2",
+          "source_page": 5,
+          "source": "V. LIMITATIONS AND FUTURE WORK",
+          "translated": "V. 局限性与未来工作",
+          "section": "",
+          "bbox": [
+            94.6780014038086,
+            525.7063598632812,
+            254.31298828125,
+            535.6689453125
+          ]
+        },
+        {
+          "id": "p5-b3",
+          "source_page": 5,
+          "source": "While SECDA-DSE demonstrates promising early-stage results across multiple accelerator workloads, the framework is\nstill in an active development phase and currently presents\nsome limitations. One of the primary challenges is that a sufficiently diverse set of hardware datapoints are initially required\nfor effective fine-tuning and refinement of the LLM Stack.\nFurthermore, the current workflow still incorporates a humanin-the-loop evaluation stage for validating generated designs\nbefore FPGA execution. Although this improves reliability\nduring early-stage development, scaling the framework toward\nlarger workload coverage and broader exploration spaces will\nrequire significantly higher levels of automation. Another\nlimitation is that the current evaluation covers only a small\nset of workloads on a single FPGA platform. Although the\ngenerated accelerators demonstrate workload-aware behavior",
+          "translated": "虽然 SECDA-DSE 在多个加速器工作负载上展现了初步的有前景的结果，但该框架仍处于活跃开发阶段，目前仍存在一些局限性。主要挑战之一是，为了有效微调并优化 LLM Stack，最初需要足够多样化的硬件数据点。此外，当前工作流仍包含一个用于验证生成设计在 FPGA 执行前的人机协同评估阶段。虽然这提高了早期开发阶段的可靠性，但要将该框架扩展到更大的工作负载覆盖范围和更广泛的探索空间，将需要显著更高的自动化水平。另一个局限性在于，当前的评估仅针对单个 FPGA 平台上的少量工作负载。尽管生成的加速器展现出负载感知行为",
+          "section": "",
+          "bbox": [
+            48.9640007019043,
+            541.516357421875,
+            300.0218811035156,
+            718.8519287109375
+          ]
+        },
+        {
+          "id": "p5-b4",
+          "source_page": 5,
+          "source": "5",
+          "translated": "5",
+          "section": "",
+          "bbox": [
+            303.5089416503906,
+            749.3203125,
+            308.490234375,
+            759.2828979492188
+          ]
+        },
+        {
+          "id": "p5-b5",
+          "source_page": 5,
+          "source": "5",
+          "translated": "5",
+          "section": "",
+          "bbox": [
+            303.5089416503906,
+            749.3203125,
+            308.490234375,
+            759.2828979492188
+          ]
+        },
+        {
+          "id": "p5-b6",
+          "source_page": 5,
+          "source": "and successful FPGA execution, broader evaluations across\nmore workloads, architectures, and FPGA families are needed\nto assess the generalization capability of SECDA-DSE.\nIn future work, our goal is to fully automate the accelerator\nevaluation workflow by integrating the SECDA toolkit directly\ninto SECDA-DSE through a model context protocol (MCP)\nserver. This integration will allow the LLM Stack to directly invoke SECDA testing, simulation, HLS, and hardware\nexecution functions without requiring manual intervention,\nenabling a more autonomous hardware exploration workflow.\nAdditionally, the current evaluation focuses on a relatively\nsmall set of workloads and a single FPGA platform, as future\nwork we plan to extend evaluation of SECDA-DSE across\nmultiple parameter scales, LLMs and FPGAs to evaluate how\nmodel size, architecture and choice of the FPGA board influence accelerator generation quality and hardware exploration\ncapability.",
+          "translated": "需要更广泛的评估，涵盖更多工作负载、架构及 FPGA 系列，以评估 SECDA-DSE 的泛化能力。未来工作中，我们的目标是完全自动化加速器评估工作流，通过将 SECDA 工具集直接集成到 SECDA-DSE 中，通过模型上下文协议（MCP）服务器实现。该集成将允许 LLM Stack 直接调用 SECDA 测试、仿真、HLS 及硬件执行功能，无需人工干预，从而推动更自主的硬件探索工作流。此外，当前的评估仅针对少量工作负载和单一 FPGA 平台，未来工作将扩展 SECDA-DSE 的评估范围，涵盖多个参数规模、多种 LLM 及 FPGA，以评估模型规模、架构及 FPGA 板卡选择如何影响加速器生成质量及硬件探索能力。",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            51.35536193847656,
+            563.0355834960938,
+            252.94515991210938
+          ]
+        },
+        {
+          "id": "p5-b7",
+          "source_page": 5,
+          "source": "VI. CONCLUSION",
+          "translated": "六、结论",
+          "section": "",
+          "bbox": [
+            399.21099853515625,
+            264.59454345703125,
+            475.8076171875,
+            274.5571594238281
+          ]
+        },
+        {
+          "id": "p5-b8",
+          "source_page": 5,
+          "source": "We presented SECDA-DSE, an LLM-guided framework\nfor FPGA accelerator design space exploration built upon\nthe SECDA ecosystem, and extended its evaluation through\nend-to-end FPGA execution. SECDA-DSE combines structured DSE, retrieval-augmented reasoning, Chain-of-Thought\nprompting, and iterative hardware evaluation to generate accelerator designs from natural language specifications. Specifically, we generated and executed element-wise vector multiplication, 2D convolution, and matrix transpose accelerators\ntargeting a Xilinx Zynq-7000 FPGA platform. The generated\ndesigns successfully progressed through the FPGA implementation flow and demonstrated workload-aware hardware behavior across different compute and memory access patterns. Our\nresults provide further evidence that combining LLM-guided\nreasoning with structured FPGA design workflows can support\nadaptive accelerator generation across diverse workloads while\nreducing manual design effort and advancing more automated\nhardware design methodologies. The successful FPGA execution of all generated accelerators further demonstrates the\nability of SECDA-DSE to adapt across different workload\ncharacteristics.",
+          "translated": "我们提出了 SECDA-DSE，这是一个基于 SECDA 生态系统的面向 FPGA 加速器设计空间的 LLM 引导框架，并通过端到端的 FPGA 执行对其进行了扩展。SECDA-DSE 结合了结构化 DSE、检索增强推理、思维链提示和迭代硬件评估，以从自然语言规格生成加速器设计。具体而言，我们生成了并执行了针对 Xilinx Zynq-7000 FPGA 平台的元素级向量乘法、2D 卷积和矩阵转置加速器。生成的设计成功通过了 FPGA 实现流程，并在不同的计算和内存访问模式上展示了工作负载感知的硬件行为。我们的结果进一步表明，将 LLM 引导推理与结构化 FPGA 设计工作流程相结合，可以支持跨不同工作负载的自适应加速器生成，同时减少人工设计努力并推动更自动化的硬件设计方法论。所有生成加速器的成功 FPGA 执行进一步证明了 SECDA-DSE 在不同工作负载特征上的适应能力。",
+          "section": "",
+          "bbox": [
+            311.9779968261719,
+            281.7575378417969,
+            563.03564453125,
+            530.8239135742188
+          ]
+        },
+        {
+          "id": "p5-b9",
+          "source_page": 5,
+          "source": "ACKNOWLEDGEMENTS",
+          "translated": "致谢",
+          "section": "",
+          "bbox": [
+            388.91998291015625,
+            542.4732666015625,
+            486.1033630371094,
+            552.4358520507812
+          ]
+        },
+        {
+          "id": "p5-b10",
+          "source_page": 5,
+          "source": "All authors gratefully acknowledge UK Research and Innovation (UKRI) and Engineering and Physical Sciences Research Council (EPSRC) funding for the AI Hub for Productive Research and Innovation in Electronics (APRIL) AI Hub\n[grant number EP/Y029763/1].",
+          "translated": "所有作者衷心感谢英国研究与创新（UKRI）和工程与物理科学研究理事会（EPSRC）资助的“电子产业研究与创新人工智能（APRIL）人工智能枢纽”项目，项目编号为 EP/Y029763/1。",
+          "section": "",
+          "bbox": [
+            311.97796630859375,
+            559.6362915039062,
+            563.0355834960938,
+            617.4198608398438
+          ]
+        },
+        {
+          "id": "p5-b11",
+          "source_page": 5,
+          "source": "REFERENCES",
+          "translated": "参考文献",
+          "section": "REFERENCES",
+          "bbox": [
+            409.6119689941406,
+            629.0692749023438,
+            465.4085693359375,
+            639.0318603515625
+          ]
+        },
+        {
+          "id": "p5-b12",
+          "source_page": 5,
+          "source": "[1] A. Biscontini, E. Popovici, and A. Temko, “Machine Learning for FPGA\nElectronic Design Automation,” IEEE Access, vol. 12, pp. 182 640–\n182 662, 2024.\n[2] A. Fan, B. Gokkaya, M. Harman, M. Lyubarskiy, S. Sengupta, S. Yoo,\nand J. M. Zhang, “Large Language Models for Software Engineering:\nSurvey and Open Problems,” in 2023 IEEE/ACM International Conference on Software Engineering: Future of Software Engineering (ICSE-\nFoSE).\nIEEE, 2023, pp. 31–53.",
+          "translated": "[1] A. Biscontini, E. Popovici, 和 A. Temko, “用于 FPGA 电子设计自动化的机器学习”，IEEE 访问，第 12 卷，第 182 640–182 662 页，2024 年。\n[2] A. Fan, B. Gokkaya, M. Harman, M. Lyubarskiy, S. Sengupta, S. Yoo, 和 J. M. Zhang, “大型语言模型用于软件工程：综述与开放问题”，在 2023 年 IEEE/ACM 国际软件工程大会：软件工程的未来（ICSE-FoSE）。IEEE，2023 年，第 31–53 页。",
+          "section": "REFERENCES",
+          "bbox": [
+            315.96295166015625,
+            647.4443969726562,
+            563.0361938476562,
+            718.3704833984375
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "chunks": [
+        {
+          "id": "p6-b1",
+          "source_page": 6,
+          "source": "[3] F. Firouzi, S. S. R. Nakkilla, C. Fu, S. Banerjee, J. Talukdar, and\nK. Chakrabarty, “LLM-AID: Leveraging Large Language Models for\nRapid Domain-Specific Accelerator Development,” in 43rd IEEE/ACM\nInternational Conference on Computer-Aided Design, 2024, pp. 1–9.\n[4] Y. Fu, Y. Zhang, Z. Yu, S. Li, Z. Ye, C. Li, C. Wan, and Y. C. Lin,\n“GPT4AIGChip: Towards Next-Generation AI Accelerator Design Automation via Large Language Models,” in 2023 IEEE/ACM International\nConference on Computer Aided Design (ICCAD), 2023.\n[5] P. Gibson, J. Cano, E. Crowley, A. Storkey, and M. O’boyle, “DLAS: A\nConceptual Model for Across-Stack Deep Learning Acceleration,” ACM\nTransactions on Architecture and Code Optimization (TACO), 2025.\n[6] J. Haris, P. Gibson, J. Cano, N. B. Agostini, and D. Kaeli, “SECDA:\nEfficient Hardware/Software Co-Design of FPGA-based DNN Accelerators for Edge Inference,” in IEEE 33rd Int. Symposium on Computer\nArchitecture and High Performance Computing (SBAC-PAD), 2021.\n[7] J. Haris, P. Gibson, J. Cano, N. B. Agostini, and D. Kaeli, “SECDA-\nTFLite: A toolkit for efficient development of FPGA-based DNN\naccelerators for edge inference,” Journal of Parallel and Distributed\nComputing, vol. 173, pp. 140–151, 2023.\n[8] J. Haris, R. Saha, W. Hu, and J. Cano, “Designing Efficient LLM\nAccelerators for Edge Devices,” 2024, arXiv:2408.00462.\n[9] X. Hou, Y. Zhao, Y. Liu, Z. Yang, K. Wang, L. Li, X. Luo, D. Lo,\nJ. Grundy, and H. Wang, “Large Language Models for Software\nEngineering: A Systematic Literature Review,” ACM Transactions on\nSoftware Engineering and Methodology, vol. 33, no. 8, pp. 1–79, 2024.\n[10] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang,\nW. Chen et al., “LoRA: Low-Rank Adaptation of Large Language\nModels,” ICLR, vol. 1, no. 2, p. 3, 2022.\n[11] J. Jiang, Y. Zhou, Y. Gong, H. Yuan, and S. Liu, “FPGA-based\nAcceleration for Convolutional Neural Networks: A Comprehensive\nReview,” 2025, arXiv:2505.13461.\n[12] R. Li, J. Xiong, and X. Wang, “iDSE: Navigating Design Space Exploration in High-Level Synthesis Using LLMs,” 2025, arXiv:2505.22086.\n[13] Y. Liao, T. Adegbija, and R. Lysecky, “Are LLMs Any Good for High-\nLevel Synthesis?” in Proceedings of the 43rd IEEE/ACM International\nConference on Computer-Aided Design, 2024, pp. 1–8.\n[14] T. Mohaidat and K. Khalil, “A Survey on Neural Network Hardware\nAccelerators,” IEEE Transactions on Artificial Intelligence, vol. 5, no. 8,\npp. 3801–3822, 2024.\n[15] Ollama, “Ollama: Run large language models locally,” 2026, [Online].\nAvailable: https://ollama.com. Accessed: Jun. 5, 2026.\n[16] S. Saeedi, A. Piri, B. Deveautour, I. O’connor, A. Bosio, A. Savino,\nand S. Di Carlo, “A Survey on Design Space Exploration Approaches\nfor Approximate Computing Systems,” Electronics, vol. 13, no. 22, p.",
+          "translated": "[3] F. Firouzi, S. S. R. Nakkilla, C. Fu, S. Banerjee, J. Talukdar, 和 K. Chakrabarty, “LLM-AID：利用大型语言模型进行快速领域专用加速器开发”，在 43 届 IEEE/ACM 国际计算机辅助设计会议，2024 年，第 1-9 页。\n[4] Y. Fu, Y. Zhang, Z. Yu, S. Li, Z. Ye, C. Li, C. Wan, 和 Y. C. Lin, “GPT4AIGChip：利用大型语言模型迈向下一代 AI 加速器设计自动化”，在 2023 年 IEEE/ACM 国际计算机辅助设计会议（ICCAD），2023 年。\n[5] P. Gibson, J. Cano, E. Crowley, A. Storkey, 和 M. O'boyle, “DLAS：跨层叠深度学习加速器概念模型”，ACM  Transactions on Architecture and Code Optimization (TACO), 2025 年。\n[6] J. Haris, P. Gibson, J. Cano, N. B. Agostini, 和 D. Kaeli, “SECDA：面向边缘推理的 FPGA 基 DNN 加速器的高效硬件/软件协同设计”，在 IEEE 33 届国际计算机架构与高性能计算会议（SBAC-PAD），2021 年。\n[7] J. Haris, P. Gibson, J. Cano, N. B. Agostini, 和 D. Kaeli, “SECDA-TFLite：面向边缘推理的 FPGA 基 DNN 加速器高效开发工具包”，Journal of Parallel and Distributed Computing, 第 173 卷，第 140-151 页，2023 年。\n[8] J. Haris, R. Saha, W. Hu, 和 J. Cano, “为边缘设备设计高效 LLM 加速器”，2024 年，arXiv:2408.00462。\n[9] X. Hou, Y. Zhao, Y. Liu, Z. Yang, K. Wang, L. Li, X. Luo, D. Lo, J. Grundy, 和 H. Wang, “大型语言模型用于软件工程：系统性文献综述”，ACM Transactions on Software Engineering and Methodology, 第 33 卷，第 8 期，第 1-79 页，2024 年。\n[10] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, W. Chen 等，“LoRA：大型语言模型的低秩适应”，ICLR, 第 1 卷，第 2 期，第 3 页，2022 年。\n[11] J. Jiang, Y. Zhou, Y. Gong, H. Yuan, 和 S. Liu, “基于 FPGA 的卷积神经网络加速：全面综述”，2025 年，arXiv:2505.13461。\n[12] R. Li, J. Xiong, 和 X. Wang, “iDSE：利用 LLMs 在高层次综合中探索设计空间”，2025 年，arXiv:2505.22086。\n[13] Y. Liao, T. Adegbija, 和 R. Lysecky, “大型语言模型是否适合高层次综合？”在 43 届 IEEE/ACM 国际计算机辅助设计会议论文集，2024 年，第 1-8 页。\n[14] T. Mohaidat 和 K. Khalil, “神经网络硬件加速器综述”，IEEE Transactions on Artificial Intelligence, 第 5 卷，第 8 期，第 3801-3822 页，2024 年。\n[15] Ollama, “Ollama：本地运行大型语言模型”，2026 年，[在线]。可用：https://ollama.com。访问：2026 年 6 月 5 日。\n[16] S. Saeedi, A. Piri, B. Deveautour, I. O'connor, A. Bosio, A. Savino, 和 S. Di Carlo, “近似计算系统的设计空间探索方法综述”，Electronics, 第 13 卷，第 22 期，第 1 页。",
+          "section": "REFERENCES",
+          "bbox": [
+            48.96399688720703,
+            52.865535736083984,
+            300.0221862792969,
+            580.8856811523438
+          ]
+        },
+        {
+          "id": "p6-b2",
+          "source_page": 6,
+          "source": "4442, 2024.\n[17] V. Sharma, X. Fu, J. Haris, and J. Cano, “LLM-Driven Design Space\nExploration of FPGA-based Accelerators,” 2026, arXiv:2401.12345.\n[18] D.\nVungarala,\nM.\nNazzal,\nM.\nMorsali,\nC.\nZhang,\nA.\nGhosh,\nA. Khreishah, and S. Angizi, “SA-DS: A Dataset for Large Language\nModel-Driven AI Accelerator Design Generation,” in 2025 IEEE International Symposium on Circuits and Systems (ISCAS), 2025, pp. 1–4.\n[19] Xilinx, Inc., “Vivado high-level synthesis,” 2019.\n[20] B. Xu, A. Banerjee, and S. Gupta, “Hardware Acceleration for Neural\nNetworks: A Comprehensive Survey,” 2025, arXiv:2512.23914.\n[21] P. Zhang, G. Zeng, T. Wang, and W. Lu, “TinyLlama: An Open-Source\nSmall Language Model,” 2024, arXiv:2401.02385.\n[22] T. Zhang, R. Ma, S. Xu, P. Cheng, and Y. Xiong, “LUMINA: LLM-\nGuided GPU Architecture Exploration via Bottleneck Analysis,” 2026,\narXiv:2603.05904.",
+          "translated": "4442, 2024.\n[17] V. Sharma, X. Fu, J. Haris, and J. Cano, “LLM-Driven Design Space Exploration of FPGA-based Accelerators,” 2026, arXiv:2401.12345.\n[18] D. Vungarala, M. Nazzal, M. Morsali, C. Zhang, A. Ghosh, A. Khreishah, and S. Angizi, “SA-DS: A Dataset for Large Language Model-Driven AI Accelerator Design Generation,” in 2025 IEEE International Symposium on Circuits and Systems (ISCAS), 2025, pp. 1–4.\n[19] Xilinx, Inc., “Vivado high-level synthesis,” 2019.\n[20] B. Xu, A. Banerjee, and S. Gupta, “Hardware Acceleration for Neural Networks: A Comprehensive Survey,” 2025, arXiv:2512.23914.\n[21] P. Zhang, G. Zeng, T. Wang, and W. Lu, “TinyLlama: An Open-Source Small Language Model,” 2024, arXiv:2401.02385.\n[22] T. Zhang, R. Ma, S. Xu, P. Cheng, and Y. Xiong, “LUMINA: LLM-Guided GPU Architecture Exploration via Bottleneck Analysis,” 2026, arXiv:2603.05904.",
+          "section": "REFERENCES",
+          "bbox": [
+            48.96399688720703,
+            52.865535736083984,
+            300.0221862792969,
+            580.8856811523438
+          ]
+        },
+        {
+          "id": "p6-b3",
+          "source_page": 6,
+          "source": "APPENDIX\nThis appendix provides the initial natural language prompts\nused for generating the evaluated accelerator workloads presented in Section IV.",
+          "translated": "附录\n本附录提供了用于生成第四章中评估的加速器工作负载的初始自然语言提示。",
+          "section": "REFERENCES",
+          "bbox": [
+            48.963985443115234,
+            588.33447265625,
+            300.0219421386719,
+            637.0090942382812
+          ]
+        },
+        {
+          "id": "p6-b4",
+          "source_page": 6,
+          "source": "A. Element-wise Vector Multiplication\nI would like to create a hardware accelerator design.\nThe accelerator should be able to take two input vectors: X\nand Y, both of length L. The accelerator should perform an\nelement-wise multiplication operation and produce an output\nvector Z. The accelerator has two AXI-Stream based interfaces",
+          "translated": "A. 逐元素向量乘法\n我想要设计一个硬件加速器。\n该加速器应能接收两个长度为 L 的输入向量 X 和 Y。加速器应执行逐元素乘法运算，并产生输出向量 Z。加速器具有两个基于 AXI-Stream 的接口。",
+          "section": "REFERENCES",
+          "bbox": [
+            48.963985443115234,
+            643.8035888671875,
+            300.0215759277344,
+            716.3882446289062
+          ]
+        },
+        {
+          "id": "p6-b5",
+          "source_page": 6,
+          "source": "6",
+          "translated": "6",
+          "section": "REFERENCES",
+          "bbox": [
+            303.509033203125,
+            749.3194580078125,
+            308.4903259277344,
+            759.2820434570312
+          ]
+        },
+        {
+          "id": "p6-b6",
+          "source_page": 6,
+          "source": "6",
+          "translated": "6",
+          "section": "REFERENCES",
+          "bbox": [
+            303.509033203125,
+            749.3194580078125,
+            308.4903259277344,
+            759.2820434570312
+          ]
+        },
+        {
+          "id": "p6-b7",
+          "source_page": 6,
+          "source": "for loading X and Y data into custom X and Y buffers. The\naccelerator should also have a fixed length parameter L. Once\nthe data is loaded, the accelerator should execute the elementwise multiplication in parallel and store the results in buffer Z\nwithin the compute module. The loading should be performed\nusing a load module. Finally, the results should be written\nback to main memory using a store module that outputs via\nan AXI-Stream interface. Create the accelerator description\nusing SystemC and SECDA. The compute module should be\ncapable of performing L operations in parallel.",
+          "translated": "为将 X 和 Y 数据加载到自定义的 X 和 Y 缓冲区。加速器还应具有固定长度参数 L。一旦数据加载完成，加速器应在计算模块中并行执行元素级乘法并将结果存储到缓冲区 Z 中。加载操作应使用加载模块执行。最后，结果应通过输出通过 AXI-Stream 接口的存储模块写回主内存。使用 SystemC 和 SECDA 创建加速器描述。计算模块应能够并行执行 L 次操作。",
+          "section": "REFERENCES",
+          "bbox": [
+            311.9779968261719,
+            51.18062973022461,
+            563.0355834960938,
+            168.74034118652344
+          ]
+        },
+        {
+          "id": "p6-b8",
+          "source_page": 6,
+          "source": "B. 2D Convolution",
+          "translated": "B. 2D 卷积",
+          "section": "REFERENCES",
+          "bbox": [
+            311.9779968261719,
+            177.45773315429688,
+            390.0647888183594,
+            187.4203338623047
+          ]
+        },
+        {
+          "id": "p6-b9",
+          "source_page": 6,
+          "source": "I would like to create a hardware accelerator design. The\naccelerator should be able to take two input matrix: one\nfor weights and another for inputs. The weights have the\ndimensions in follow data order: input channels (IC), output\nchannels (OC), kernel width (KW) and then kernel height\n(KH) . The input matrix has the dimensions in follow data\norder: input channels (IC), input width (IW) and then input\nheight (IH). The output matrix has the dimensions in follow\ndata order: output channels (OC), output width (OW) and\nthen output height (OH). We assume padding is 0 and stride\nis 1 and dilation is 1 for the convolution operation. So the\noutput width (OW) and output height (OH) can be calculated\nas follows: OW = IW - KW + 1 OH = IH - KH + 1 The\naccelerator should perform convolution operation and produce\na output matrix Z. The accelerator has two AXI-Stream based\ninterfaces for loading weights and inputs into custom weights\nand inputs buffers. All dimension are fixed and defined as\nparameters in the accelerator design. Once the data is loaded,\nthe accelerator should be abe to execute the CONV operation\nin parrallel and save it in buffer Z, within the compute module.\nThe loading should be done with load module. And finally the\nstoring of the results back to main memory should be done in\nthe store module which writes to an output AXI-Stream. Create\nthe accelerator description using SystemC and SECDA.",
+          "translated": "我将要设计一个硬件加速器。该加速器应能处理两个输入矩阵：一个用于权重，另一个用于输入。权重具有如下数据顺序：输入通道（IC）、输出通道（OC）、核宽度（KW）和核高度（KH）。输入矩阵具有如下数据顺序：输入通道（IC）、输入宽度（IW）和输入高度（IH）。输出矩阵具有如下数据顺序：输出通道（OC）、输出宽度（OW）和输出高度（OH）。我们假设填充为 0，步长为 1，膨胀因子为 1。因此，输出宽度（OW）和输出高度（OH）可计算如下：OW = IW - KW + 1 OH = IH - KH + 1 加速器应执行卷积操作并产生输出矩阵 Z。加速器具有两个基于 AXI-Stream 的接口，用于将权重和输入加载到自定义权重和输入缓冲区中。所有维度均为固定值，并作为加速器设计中的参数定义。一旦数据加载完成，加速器应能并行执行 CONV 操作，并将其保存到计算模块中的缓冲区 Z。加载操作应由加载模块完成。最后，将结果存储回主内存应在存储模块中完成，该模块向输出 AXI-Stream 写入数据。请使用 SystemC 和 SECDA 创建加速器描述。",
+          "section": "REFERENCES",
+          "bbox": [
+            311.9779968261719,
+            192.55075073242188,
+            563.0355834960938,
+            477.4822082519531
+          ]
+        },
+        {
+          "id": "p6-b10",
+          "source_page": 6,
+          "source": "C. Matrix Transpose",
+          "translated": "C. 矩阵转置",
+          "section": "REFERENCES",
+          "bbox": [
+            311.9779968261719,
+            486.1996154785156,
+            397.5168762207031,
+            496.1622009277344
+          ]
+        },
+        {
+          "id": "p6-b11",
+          "source_page": 6,
+          "source": "I would like to create a hardware accelerator design.\nThe accelerator should be able to take a input matrix X\nof dimensions (M, N), transpose it into an output matrix Z\nof dimensions (N, M). Where M, N are not fixed and are\nprovided as data at runtime, before matrix X is loaded into\nthe accelerator. The accelerator should be able to handle\nany dimensions of M and N, as long as they fit within the\nmemory constraints (buffer size) of the accelerator design. The\naccelerator has an AXI-Stream based interface for loading\nthe input matrix X into a custom input buffer. Once the data is\nloaded, the accelerator should be able to execute the transpose\noperation and save the result in buffer Z, within the compute\nmodule. The loading should be done with load module. The\nCompute module should be able to perform the transpose\noperation. It should d And finally the storing of the results\nback to main memory should be done in the store module\nwhich writes to an output AXI-Stream.. Create the accelerator\ndescription using SystemC and SECDA.",
+          "translated": "我将要设计一个硬件加速器。该加速器应能接收一个输入矩阵 X，其维度为 (M, N)，并将其转置为一个输出矩阵 Z，其维度为 (N, M)。其中 M 和 N 并非固定值，而是在数据加载到加速器之前作为运行时数据提供。加速器应能处理任意 M 和 N 的维度，只要它们符合加速器设计中的内存约束（即缓冲区大小）。加速器基于 AXI-Stream 接口加载输入矩阵 X 到自定义输入缓冲区。一旦数据加载完成，加速器应能执行转置操作并将结果保存到缓冲区 Z 中，位于计算模块内。加载操作应由加载模块完成。计算模块应能执行转置操作。最后，将结果存储回主内存应由存储模块完成，该模块向输出 AXI-Stream 写入数据。请使用 SystemC 和 SECDA 创建加速器描述。",
+          "section": "REFERENCES",
+          "bbox": [
+            311.97802734375,
+            501.2926025390625,
+            563.0357055664062,
+            714.4932250976562
+          ]
+        }
+      ]
+    }
+  ],
+  "paragraph_ids": [],
+  "job_id": "209835cd31654ba2a96aaf2a4e0190e6",
+  "version": 2,
+  "paper_id": "91c6adfb1ff7428899a3f85d9696b7a8",
+  "title": "Towards Autonomous Accelerator Design: FPGA Accelerator Generation with SECDA",
+  "warning": "自动译文需人工核对；每组译文后附对应原始页面，保留公式和图表。",
+  "mapping": [
+    {
+      "source_page": 1,
+      "translated_start": 1,
+      "translated_end": 2,
+      "source_appendix_page": 3,
+      "paragraphs": [
+        {
+          "id": "p1-b1",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b2",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b3",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b4",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b5",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b6",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b7",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b8",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b9",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b10",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b11",
+          "translated_page": 2,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b12",
+          "translated_page": 2,
+          "source_page": 1
+        }
+      ]
+    },
+    {
+      "source_page": 2,
+      "translated_start": 4,
+      "translated_end": 5,
+      "source_appendix_page": 6,
+      "paragraphs": [
+        {
+          "id": "p2-b1",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b2",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b3",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b4",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b5",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b6",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b7",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b8",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b9",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b10",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b11",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b12",
+          "translated_page": 5,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b13",
+          "translated_page": 5,
+          "source_page": 2
+        }
+      ]
+    },
+    {
+      "source_page": 3,
+      "translated_start": 7,
+      "translated_end": 8,
+      "source_appendix_page": 9,
+      "paragraphs": [
+        {
+          "id": "p3-b1",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b2",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b3",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b4",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b5",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b6",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b7",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b8",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b9",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b10",
+          "translated_page": 7,
+          "source_page": 3
+        }
+      ]
+    },
+    {
+      "source_page": 4,
+      "translated_start": 10,
+      "translated_end": 12,
+      "source_appendix_page": 13,
+      "paragraphs": [
+        {
+          "id": "p4-b1",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b2",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b3",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b4",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b5",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b6",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b7",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b8",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b9",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b10",
+          "translated_page": 11,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b11",
+          "translated_page": 11,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b12",
+          "translated_page": 12,
+          "source_page": 4
+        }
+      ]
+    },
+    {
+      "source_page": 5,
+      "translated_start": 14,
+      "translated_end": 15,
+      "source_appendix_page": 16,
+      "paragraphs": [
+        {
+          "id": "p5-b1",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b2",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b3",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b4",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b5",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b6",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b7",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b8",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b9",
+          "translated_page": 15,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b10",
+          "translated_page": 15,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b11",
+          "translated_page": 15,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b12",
+          "translated_page": 15,
+          "source_page": 5
+        }
+      ]
+    },
+    {
+      "source_page": 6,
+      "translated_start": 17,
+      "translated_end": 18,
+      "source_appendix_page": 19,
+      "paragraphs": [
+        {
+          "id": "p6-b1",
+          "translated_page": 17,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b2",
+          "translated_page": 17,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b3",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b4",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b5",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b6",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b7",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b8",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b9",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b10",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b11",
+          "translated_page": 18,
+          "source_page": 6
+        }
+      ]
+    }
+  ]
+}

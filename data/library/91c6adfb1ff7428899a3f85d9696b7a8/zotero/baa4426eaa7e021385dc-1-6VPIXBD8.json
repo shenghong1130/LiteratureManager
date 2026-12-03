@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "source_id": "baa4426eaa7e021385dc",
+  "source_item": {
+    "itemID": 3,
+    "itemTypeID": 31,
+    "dateAdded": "2026-11-13 09:30:24",
+    "dateModified": "2026-11-13 09:30:24",
+    "clientDateModified": "2026-11-13 09:30:24",
+    "libraryID": 1,
+    "key": "6VPIXBD8",
+    "version": 0,
+    "clientVersion": 6,
+    "synced": 0,
+    "item_type": "preprint",
+    "fields": {
+      "title": "Towards Autonomous Accelerator Design: FPGA Accelerator Generation with SECDA",
+      "date": "2026-06-09 2026-06-09",
+      "DOI": "10.48550/arXiv.2606.11117",
+      "url": "https://arxiv.org/abs/2606.11117",
+      "extra": "Known as: SECDA-DSE\narXiv: 2606.11117\nMetadata verified: 2026-11-13\narXiv comments: Accepted to the Machine Learning for Architecture and Systems Workshop (MLArchSys), co-located with ISCA 2026",
+      "repository": "MLArchSys 2026（ISCA 2026 workshop）；arXiv 预印本",
+      "archiveID": "arXiv:2606.11117"
+    },
+    "creators": [
+      {
+        "creatorID": 7,
+        "firstName": "Vinamra",
+        "lastName": "Sharma",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 0
+      },
+      {
+        "creatorID": 8,
+        "firstName": "Xingjian",
+        "lastName": "Fu",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 1
+      },
+      {
+        "creatorID": 9,
+        "firstName": "Jude",
+        "lastName": "Haris",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 2
+      },
+      {
+        "creatorID": 10,
+        "firstName": "José",
+        "lastName": "Cano",
+        "fieldMode": 0,
+        "firstNameNormalized": "jose",
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 3
+      }
+    ],
+    "tags": [
+      {
+        "tag": "LLM-driven FPGA Design",
+        "type": 0
+      },
+      {
+        "tag": "SECDA-DSE",
+        "type": 0
+      }
+    ],
+    "notes": [
+      {
+        "itemID": 5,
+        "itemTypeID": 28,
+        "dateAdded": "2026-11-13 09:30:30",
+        "dateModified": "2026-11-13 09:35:34",
+        "clientDateModified": "2026-11-13 09:35:34",
+        "libraryID": 1,
+        "key": "AH6U3LPZ",
+        "version": 0,
+        "clientVersion": 43,
+        "synced": 0,
+        "parentItemID": 3,
+        "note": "<div class=\"zotero-note znv1\"><h1>论文阅读总结</h1><p>自动预填的客观阅读摘要；未独立复现实验。阅读状态：未读。核实日期：2026-11-13。个人阅读区与重点摘录留空。</p><h2>基本信息</h2><ul><li>标题：Towards Autonomous Accelerator Design: FPGA Accelerator Generation with SECDA</li><li>简称：SECDA-DSE</li><li>作者：Sharma, Vinamra; Fu, Xingjian; Haris, Jude; Cano, José</li><li>年份：2026</li><li>发表来源：MLArchSys 2026（ISCA 2026 workshop）；arXiv 预印本</li><li>DOI / arXiv：<a href=\"https://doi.org/10.48550/arXiv.2606.11117\">10.48550/arXiv.2606.11117</a>；<a href=\"https://arxiv.org/abs/2606.11117\">官方论文页面</a></li><li>阅读状态：未读</li><li>PDF：<a href=\"zotero://open-pdf/library/items/QUHCTECQ\">打开关联 PDF</a></li></ul><h2>研究问题</h2><p>降低 FPGA 加速器架构参数、数据流和存储组织探索对人工经验的依赖。</p><h2>核心方法</h2><ul><li>整体流程：结构化 DSE Explorer 生成候选，LLM Stack 结合 RAG 与推理指导配置，通过 SECDA 工具流和 FPGA 执行反馈迭代。</li><li>LLM 的作用：解释设计上下文并引导架构配置探索。</li><li>工具与反馈机制：SECDA、SystemC、Vivado HLS 2019.2，综合/实现与板上执行形成反馈。</li></ul><h2>实验与结果</h2><ul><li>实验平台：Xilinx Zynq-7000；逐元素向量乘、二维卷积和矩阵转置三个加速器。</li><li>对比方法：三类生成设计的执行与资源使用对照；不把该可行性研究解释为对所有 DSE 方法的全面胜出。</li><li>指标：执行验证、延迟、硬件计算周期、资源利用率。</li><li>主要结果：三类设计均通过 FPGA 执行验证；Table I 分别报告卷积、向量乘、转置延迟为 163、135、238 ms。</li></ul><h2>贡献与局限</h2><ul><li>主要贡献：将 LLM 引导的探索纳入 SECDA 软硬件协同设计，并给出端到端 FPGA 执行证据。</li><li>局限及适用边界：本篇以三个算例和一类 FPGA 平台展示可行性；跨平台及大规模 DSE 效益仍需更广泛验证。</li></ul><h2>重点摘录</h2><p></p><h2>我的理解与疑问</h2><p></p><h2>核实依据与使用说明</h2><p>来源：所附 PDF 的 Abstract、Evaluation、Table I 与 Conclusion；数值为作者报告。</p><p>后续请在 Zotero 阅读器创建原生高亮/批注，再“添加到笔记”以保留原文定位；本次未生成虚构页码或批注。</p></div>",
+        "title": "论文阅读总结",
+        "fields": {},
+        "tags": []
+      }
+    ],
+    "collections": [
+      1
+    ],
+    "relations": [],
+    "attachments": [
+      {
+        "itemID": 4,
+        "itemTypeID": 3,
+        "dateAdded": "2026-11-13 09:30:24",
+        "dateModified": "2026-11-13 09:30:30",
+        "clientDateModified": "2026-11-13 09:40:14",
+        "libraryID": 1,
+        "key": "QUHCTECQ",
+        "version": 0,
+        "clientVersion": 52,
+        "synced": 0,
+        "parentItemID": 3,
+        "linkMode": 0,
+        "contentType": "application/pdf",
+        "charsetID": null,
+        "path": "storage:SECDA-DSE.pdf",
+        "syncState": 0,
+        "storageModTime": null,
+        "storageHash": null,
+        "lastProcessedModificationTime": 1794561613,
+        "lastRead": 1794562814,
+        "fields": {
+          "title": "Full Text PDF",
+          "url": "https://arxiv.org/pdf/2606.11117"
+        },
+        "tags": [],
+        "annotations": [],
+        "available": true,
+        "sha256": "7b408804f31d7338d21f5b2a1296df80d2b4d6f0049ebe69302fed871d7b9e6a",
+        "is_pdf": true,
+        "valid_pdf": true,
+        "pdf_metadata": {
+          "title": "Towards Autonomous Accelerator Design: FPGA Accelerator Generation with SECDA",
+          "authors": "Vinamra Sharma; Xingjian Fu; Jude Haris; José Cano",
+          "year": "2026",
+          "doi": "",
+          "keywords": "",
+          "pages": 6
+        },
+        "confirmed_chinese": false
+      }
+    ],
+    "primary_key": "QUHCTECQ",
+    "fingerprint": "a6e6f726cc4056cf642131de8856de9bfb14483a107082ff671e0ad968b10167"
+  },
+  "collection_metadata": [
+    {
+      "collectionID": 1,
+      "collectionName": "LLM-driven FPGA Design",
+      "parentCollectionID": null,
+      "clientDateModified": "2026-11-13 09:30:19",
+      "libraryID": 1,
+      "key": "Z2V9C8SW",
+      "version": 0,
+      "clientVersion": 1,
+      "synced": 0
+    }
+  ],
+  "copied_attachments": [
+    {
+      "key": "QUHCTECQ",
+      "relative_path": "original.pdf",
+      "sha256": "7b408804f31d7338d21f5b2a1296df80d2b4d6f0049ebe69302fed871d7b9e6a",
+      "is_pdf": true,
+      "role": "original"
+    }
+  ]
+}

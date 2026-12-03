@@ -1,0 +1,422 @@
+{
+  "engine": "llm",
+  "provider": "ollama",
+  "model": "qwen3.5:2b-q4_K_M",
+  "application_version": "1.0.0",
+  "versions": {
+    "ollama_version": "0.40.19",
+    "model_digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7"
+  },
+  "created_at": "2026-12-03T08:24:28.153087+00:00",
+  "source_sha256": "7b408804f31d7338d21f5b2a1296df80d2b4d6f0049ebe69302fed871d7b9e6a",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "paragraph_ids": [],
+  "job_id": "209835cd31654ba2a96aaf2a4e0190e6",
+  "mapping": [
+    {
+      "source_page": 1,
+      "translated_start": 1,
+      "translated_end": 2,
+      "source_appendix_page": 3,
+      "paragraphs": [
+        {
+          "id": "p1-b1",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b2",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b3",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b4",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b5",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b6",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b7",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b8",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b9",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b10",
+          "translated_page": 1,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b11",
+          "translated_page": 2,
+          "source_page": 1
+        },
+        {
+          "id": "p1-b12",
+          "translated_page": 2,
+          "source_page": 1
+        }
+      ]
+    },
+    {
+      "source_page": 2,
+      "translated_start": 4,
+      "translated_end": 5,
+      "source_appendix_page": 6,
+      "paragraphs": [
+        {
+          "id": "p2-b1",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b2",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b3",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b4",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b5",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b6",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b7",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b8",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b9",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b10",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b11",
+          "translated_page": 4,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b12",
+          "translated_page": 5,
+          "source_page": 2
+        },
+        {
+          "id": "p2-b13",
+          "translated_page": 5,
+          "source_page": 2
+        }
+      ]
+    },
+    {
+      "source_page": 3,
+      "translated_start": 7,
+      "translated_end": 8,
+      "source_appendix_page": 9,
+      "paragraphs": [
+        {
+          "id": "p3-b1",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b2",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b3",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b4",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b5",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b6",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b7",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b8",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b9",
+          "translated_page": 7,
+          "source_page": 3
+        },
+        {
+          "id": "p3-b10",
+          "translated_page": 7,
+          "source_page": 3
+        }
+      ]
+    },
+    {
+      "source_page": 4,
+      "translated_start": 10,
+      "translated_end": 12,
+      "source_appendix_page": 13,
+      "paragraphs": [
+        {
+          "id": "p4-b1",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b2",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b3",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b4",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b5",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b6",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b7",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b8",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b9",
+          "translated_page": 10,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b10",
+          "translated_page": 11,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b11",
+          "translated_page": 11,
+          "source_page": 4
+        },
+        {
+          "id": "p4-b12",
+          "translated_page": 12,
+          "source_page": 4
+        }
+      ]
+    },
+    {
+      "source_page": 5,
+      "translated_start": 14,
+      "translated_end": 15,
+      "source_appendix_page": 16,
+      "paragraphs": [
+        {
+          "id": "p5-b1",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b2",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b3",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b4",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b5",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b6",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b7",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b8",
+          "translated_page": 14,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b9",
+          "translated_page": 15,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b10",
+          "translated_page": 15,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b11",
+          "translated_page": 15,
+          "source_page": 5
+        },
+        {
+          "id": "p5-b12",
+          "translated_page": 15,
+          "source_page": 5
+        }
+      ]
+    },
+    {
+      "source_page": 6,
+      "translated_start": 17,
+      "translated_end": 18,
+      "source_appendix_page": 19,
+      "paragraphs": [
+        {
+          "id": "p6-b1",
+          "translated_page": 17,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b2",
+          "translated_page": 17,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b3",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b4",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b5",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b6",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b7",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b8",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b9",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b10",
+          "translated_page": 18,
+          "source_page": 6
+        },
+        {
+          "id": "p6-b11",
+          "translated_page": 18,
+          "source_page": 6
+        }
+      ]
+    }
+  ]
+}

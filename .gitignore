@@ -1,36 +1,52 @@
+# Dependencies, builds and developer caches.
 .venv/
+venv/
 node_modules/
 dist/
 __pycache__/
 .pytest_cache/
 *.pyc
 *.tsbuildinfo
+.vscode/
+.idea/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Credentials and machine-specific configuration.
 .env
 .env.*
 !.env.example
-config/settings.json
-config/settings.json.tmp
-# Keep configuration private by default; only reviewed templates are public.
-/config/*
-!/config/glossary.json
-!/config/translation_prompt.txt
-data/*
-!data/.gitkeep
-tmp/
-*.log
-.runtime/
-*.tmp
-*.bak
-*.zip
-*.7z
-*.sqlite
-*.sqlite-*
-*.db
-*.db-*
-Zotero/
-/storage/
+/config/settings.json
+/config/settings.json.*
+*.local.json
+credentials.json
+secrets.json
 *.pem
 *.key
+
+# Permanent library data and library.db are NOT ignored.
+# This PUBLIC repository includes only reviewed redistributable papers.
+# The live database must be exported with scripts/publish_library.py --stage.
+/data/cache/
+/data/backups/
+/data/.zotero-migration.lock
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Source Zotero database/attachments and external model/runtime files.
+Zotero/
+/storage/
+zotero.sqlite
+zotero.sqlite.*
 *.gguf
 *.safetensors
 *.onnx
@@ -38,20 +54,16 @@ Zotero/
 *.pth
 *.bin
 *.part
-.vscode/
-.idea/
-.ruff_cache/
-.coverage
-htmlcov/
-coverage/
-# PDFs and screenshots require an explicit public-fixture allowlist.
-*.pdf
-*.png
-*.jpg
-*.jpeg
-*.webp
-!doc/验收样本/self-authored-research.pdf
-!doc/验收样本/人工中文对照.pdf
+
+# Temporary local work.
+tmp/
+.runtime/
+*.log
+*.tmp
+*.bak
+
+# Only reviewed UI screenshots are versioned; library images are included.
+/doc/验收截图/*
 !doc/验收截图/01-三栏主界面.jpg
 !doc/验收截图/02-英文PDF阅读.jpg
 !doc/验收截图/03-双语对照.jpg
@@ -59,3 +71,9 @@ coverage/
 !doc/验收截图/中文PDF字体检查.png
 !doc/验收截图/中文PDF-Poppler.png
 !doc/验收截图/人工中文样本检查.png
+
+# No verified public redistribution permission: retain these personal records locally.
+/data/library/1d48b4604c254031b72204a36f24997e/
+/data/library/2a017cf8ab154307987a7a5dfd860ff5/
+/data/library/dae3d4044db64db4b5eee803f46f107b/
+/data/library/f9d3261ad4524e4a9024c7b2a8f6d9b8/

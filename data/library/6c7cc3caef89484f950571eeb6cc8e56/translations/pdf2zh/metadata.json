@@ -1,0 +1,120 @@
+{
+  "engine": "pdf2zh",
+  "provider": "siliconflowfree",
+  "model": "SiliconFlowFree",
+  "application_version": "1.0.0",
+  "versions": {
+    "pdf2zh-next": "2.10.2",
+    "babeldoc": "0.7.1"
+  },
+  "created_at": "2026-12-03T09:18:21.797290+00:00",
+  "source_sha256": "c62e813d5c3d0a830d579bb568b6676644c8a653d42b1c5e333494c08774cf7f",
+  "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "paragraph_ids": [],
+  "job_id": "2b77e9a36d5d4d8980a78053e1da3fd4",
+  "seconds": 252.97440218925476,
+  "mapping": [
+    {
+      "source_page": 1,
+      "translated_start": 1,
+      "bilingual_original": 1,
+      "bilingual_translated": 2
+    },
+    {
+      "source_page": 2,
+      "translated_start": 2,
+      "bilingual_original": 3,
+      "bilingual_translated": 4
+    },
+    {
+      "source_page": 3,
+      "translated_start": 3,
+      "bilingual_original": 5,
+      "bilingual_translated": 6
+    },
+    {
+      "source_page": 4,
+      "translated_start": 4,
+      "bilingual_original": 7,
+      "bilingual_translated": 8
+    },
+    {
+      "source_page": 5,
+      "translated_start": 5,
+      "bilingual_original": 9,
+      "bilingual_translated": 10
+    },
+    {
+      "source_page": 6,
+      "translated_start": 6,
+      "bilingual_original": 11,
+      "bilingual_translated": 12
+    },
+    {
+      "source_page": 7,
+      "translated_start": 7,
+      "bilingual_original": 13,
+      "bilingual_translated": 14
+    },
+    {
+      "source_page": 8,
+      "translated_start": 8,
+      "bilingual_original": 15,
+      "bilingual_translated": 16
+    },
+    {
+      "source_page": 9,
+      "translated_start": 9,
+      "bilingual_original": 17,
+      "bilingual_translated": 18
+    },
+    {
+      "source_page": 10,
+      "translated_start": 10,
+      "bilingual_original": 19,
+      "bilingual_translated": 20
+    },
+    {
+      "source_page": 11,
+      "translated_start": 11,
+      "bilingual_original": 21,
+      "bilingual_translated": 22
+    },
+    {
+      "source_page": 12,
+      "translated_start": 12,
+      "bilingual_original": 23,
+      "bilingual_translated": 24
+    },
+    {
+      "source_page": 13,
+      "translated_start": 13,
+      "bilingual_original": 25,
+      "bilingual_translated": 26
+    },
+    {
+      "source_page": 14,
+      "translated_start": 14,
+      "bilingual_original": 27,
+      "bilingual_translated": 28
+    }
+  ],
+  "pause_supported": false,
+  "resume_supported": false,
+  "table_text_translation": false
+}

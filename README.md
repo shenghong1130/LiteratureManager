@@ -72,9 +72,11 @@ LiteratureManager/
 ├── config/
 │   ├── translation_prompt.txt      可编辑翻译提示词
 │   ├── glossary.json               专业术语表
+│   ├── public_library.json         公开文献许可、原文版本与已审核文件哈希
 │   └── settings.json               私有设置与 DPAPI 密钥（Git 排除）
 ├── data/
-│   ├── library.db                  SQLite 文献数据库
+│   ├── library.db                  本机完整数据库；Git 中为经筛选的公开快照
+│   ├── publication.json            公开快照文件清单与 SHA256 校验
 │   ├── library/                    按文献 ID 存储文件
 │   ├── cache/                      解析、翻译及依赖下载缓存
 │   └── backups/                    ZIP 数据备份
@@ -86,6 +88,7 @@ LiteratureManager/
 │   ├── start.ps1 / stop.ps1        本地启动和受检停止
 │   ├── backup.ps1                  在线 / 离线备份及离线恢复
 │   ├── migrate_zotero.py           Zotero 预检查、迁移与逐文件校验
+│   ├── publish_library.py          公开快照导出、暂存与 Git 内容校验
 │   ├── create_acceptance_sample.py 自编验收文档生成
 │   └── verify_live.py              原有本地服务验收脚本
 ├── tests/                          隔离数据的后端与迁移测试
@@ -104,7 +107,7 @@ LiteratureManager/
 └── README.md
 ```
 
-`node_modules`、构建产物、虚拟环境、私人文献、数据库、笔记、缓存、备份和密钥均不纳入 Git。
+源码、文档及经审核允许再分发的文献、译本、笔记和数据库快照纳入 Git。缓存、备份、虚拟环境、`node_modules`、构建产物、密钥及未获公开授权的文献仍排除；公开数据范围见下节。
 
 ## 5. 文献存储架构
 
@@ -143,6 +146,59 @@ Zotero 中真实存在但暂无原文的条目只保存元数据、笔记和归�
 逻辑分类与文件存储分离：同篇文献加入多个分类，仅增加 `paper_folders` 关系，不复制原始 PDF。界面修改所属分类集合即可移动；删除分类只移除关系，文献仍可从“全部文献”找到。永久删除文献需要二次确认。
 
 常规 PDF 导入按 SHA256 或规范化 DOI 去重。迁移还使用稳定的 Zotero 映射，并保留额外附件；已有原文不会被另一版本覆盖。哈希、DOI、稳定映射若指向不同本地文献，预检查会报告冲突并停止，避免自动误合并。扩展附件与 Zotero JSON 可直接从目录访问，并进入备份；网页导出菜单提供标准 PDF、Markdown、JSON 文件，不单独列出扩展附件。
+
+### Public 仓库的数据同步
+
+GitHub 仓库保持 **Public**。公开库仅包含已核实许可的 **3 篇 FPGA 论文与 1 篇自编验收样本**，保留其原文、已有中文 / 双语 PDF、Markdown / JSON、元数据、笔记、分类、收藏和阅读状态。本机仍保留全部 **8 条记录与 7 份原文 PDF**，公开仓库不能代替完整个人备份。
+
+| 公开文献 | 核查的原文版本 | 许可及使用条件 |
+|---|---|---|
+| SECDA-DSE | [arXiv:2606.11117v1](https://arxiv.org/abs/2606.11117v1) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)：署名、非商业、衍生内容同许可 |
+| LATCH | [arXiv:2610.16625v1](https://arxiv.org/abs/2610.16625v1) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)：署名并标明改动 |
+| PACT | [arXiv:2608.23602v2](https://arxiv.org/abs/2608.23602v2) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)：署名并标明改动 |
+| Reading Across Languages | 自编验收样本 | 已公开的自编测试材料；不属于真实研究发现，中文为人工对照样本 |
+
+完整标题、原作者、源链接、许可和原文 SHA256 位于 [公开许可清单](config/public_library.json)。**原始 PDF 未作改动**；真实论文的中文 PDF、双语 PDF、LLM Markdown / JSON 是机器翻译衍生内容，阅读笔记是摘要性整理，均不代表原作者校订或背书。各论文的译文及整理内容随原文许可分发，特别是 SECDA 衍生内容同样适用 CC BY-NC-SA 4.0；这些内容不因存放于源码仓库而改变许可。
+
+以下内容只留在本机，不公开其附件、译文、笔记、数据库全文或任务记录：
+
+- [FPGAgent](https://arxiv.org/abs/2608.23630)、[TimelyHLS](https://arxiv.org/abs/2507.17962)、[LAAFD](https://arxiv.org/abs/2602.06085)：当前 arXiv 页面仅列出[授权 arXiv 分发的非独占许可](https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html)，没有据此取得向 GitHub 再分发及翻译的授权。
+- [Reflex-HLS](https://doi.org/10.1145/3849869)：本机没有原始 PDF，暂未核实可公开再分发许可；相关笔记及源数据一并保留在本机。
+
+**公开数据库与本机数据库分开生成。** 导出工具通过 SQLite 一致性快照读取已提交 WAL，重新建立仅含获准条目的数据库，过滤关联任务、段落、分类和迁移映射；不复制已删除记录的空闲页。公开 JSON 和任务选项去除本机绝对路径，笔记保留原字节。Git 里的 `data/library.db` 是公开快照，**工作区里的同名文件仍是完整个人数据库**；部分 JSON 也会因公开副本去除了路径而显示差异，这是预期现象，不能用 `git restore data/` 清理。原文与其他本机数据不被覆盖。
+
+首次启用本仓库的提交 / 推送检查：
+
+```powershell
+git config --local core.hooksPath .githooks
+```
+
+同步时先完成或停止翻译任务、保存笔记并备份。新增论文先核查具体版本及再分发许可；更新笔记后先人工检查敏感内容，再更新 `config/public_library.json` 中对应文件的 SHA256，禁止未经审核自动刷新全部哈希。随后执行：
+
+```powershell
+# 先暂存经过审核的源码、文档及许可清单；不要 git add 整个 data
+git add README.md config/public_library.json
+.\.venv\Scripts\python.exe scripts/publish_library.py --stage
+git diff --cached --stat
+.\.venv\Scripts\python.exe scripts/publish_library.py --verify-index
+git commit -m "chore: track literature library and translation data"
+git push origin main
+```
+
+`--stage` 只把审核过的文件及过滤数据库写入 Git 暂存区；不替换本机数据库、PDF 或笔记。内容改变但未审核、存在活跃任务、完整数据库被误暂存，或额外数据文件未进入公开清单时会拒绝提交。`.githooks` 检查需按上面的命令在每个克隆中启用，不能替代许可和敏感信息的人工审核。`publication.json` 用于校验公开文件字节，不包含密钥。
+
+更换电脑时可恢复公开子集：
+
+```powershell
+git clone https://github.com/shenghong1130/LiteratureManager.git
+cd LiteratureManager
+python scripts/publish_library.py --verify-head
+git config --local core.hooksPath .githooks
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1
+powershell -ExecutionPolicy Bypass -File scripts/start.ps1
+```
+
+附件使用相对 ID 路径，克隆不依赖原来的 D 盘位置；Ollama / PDF2ZH 安装路径和模型需在新电脑重新配置，API Key 也须自行填写。首次运行后 SQLite 和阅读进度会变化，后续同步仍须重新导出公开快照。已有个人库更新前先停止服务、备份，在独立目录克隆并检查变化，**不要直接拉取覆盖正在使用的数据库，也不要合并二进制 SQLite 文件**。本机未公开条目需通过设置中的 ZIP 备份或 `scripts/backup.ps1` 单独迁移；缓存、备份及 API Key 不上传。不启用 Git LFS；GitHub 普通 Git 单文件须小于 100 MiB。
 
 ## 6. 系统技术架构
 

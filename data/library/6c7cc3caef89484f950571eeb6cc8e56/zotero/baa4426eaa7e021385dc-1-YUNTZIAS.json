@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "source_id": "baa4426eaa7e021385dc",
+  "source_item": {
+    "itemID": 12,
+    "itemTypeID": 31,
+    "dateAdded": "2026-11-13 09:30:41",
+    "dateModified": "2026-11-13 09:30:41",
+    "clientDateModified": "2026-11-13 09:30:41",
+    "libraryID": 1,
+    "key": "YUNTZIAS",
+    "version": 0,
+    "clientVersion": 21,
+    "synced": 0,
+    "item_type": "preprint",
+    "fields": {
+      "title": "LATCH: LLM-Assisted Timing Closure Harness for Post-Route FPGA Optimisation",
+      "date": "2026-10-12 2026-10-12",
+      "DOI": "10.48550/arXiv.2610.16625",
+      "url": "https://arxiv.org/abs/2610.16625",
+      "extra": "Known as: LATCH\narXiv: 2610.16625\nMetadata verified: 2026-11-13\narXiv comments: 14 pages, 11 figures, 4 tables. Code: this https URL",
+      "repository": "arXiv",
+      "archiveID": "arXiv:2610.16625"
+    },
+    "creators": [
+      {
+        "creatorID": 20,
+        "firstName": "Shu",
+        "lastName": "Gu",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 0
+      },
+      {
+        "creatorID": 21,
+        "firstName": "Matthew",
+        "lastName": "Youngman",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 1
+      },
+      {
+        "creatorID": 22,
+        "firstName": "Yuqin",
+        "lastName": "Zhao",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 2
+      },
+      {
+        "creatorID": 23,
+        "firstName": "Cristian",
+        "lastName": "Sestito",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 3
+      },
+      {
+        "creatorID": 24,
+        "firstName": "Ali",
+        "lastName": "Siddique",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 4
+      },
+      {
+        "creatorID": 25,
+        "firstName": "Ramesh",
+        "lastName": "Krishnamurthy",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 5
+      },
+      {
+        "creatorID": 26,
+        "firstName": "Danial",
+        "lastName": "Chitnis",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 6
+      },
+      {
+        "creatorID": 27,
+        "firstName": "Themis",
+        "lastName": "Prodromakis",
+        "fieldMode": 0,
+        "firstNameNormalized": null,
+        "lastNameNormalized": null,
+        "creatorType": "author",
+        "orderIndex": 7
+      }
+    ],
+    "tags": [
+      {
+        "tag": "LATCH",
+        "type": 0
+      },
+      {
+        "tag": "LLM-driven FPGA Design",
+        "type": 0
+      }
+    ],
+    "notes": [
+      {
+        "itemID": 14,
+        "itemTypeID": 28,
+        "dateAdded": "2026-11-13 09:30:47",
+        "dateModified": "2026-11-13 09:35:35",
+        "clientDateModified": "2026-11-13 09:35:35",
+        "libraryID": 1,
+        "key": "WJPJBP4Q",
+        "version": 0,
+        "clientVersion": 46,
+        "synced": 0,
+        "parentItemID": 12,
+        "note": "<div class=\"zotero-note znv1\"><h1>论文阅读总结</h1><p>自动预填的客观阅读摘要；未独立复现实验。阅读状态：未读。核实日期：2026-11-13。个人阅读区与重点摘录留空。</p><h2>基本信息</h2><ul><li>标题：LATCH: LLM-Assisted Timing Closure Harness for Post-Route FPGA Optimisation</li><li>简称：LATCH</li><li>作者：Gu, Shu; Youngman, Matthew; Zhao, Yuqin; Sestito, Cristian; Siddique, Ali; Krishnamurthy, Ramesh; Chitnis, Danial; Prodromakis, Themis</li><li>年份：2026</li><li>发表来源：arXiv</li><li>DOI / arXiv：<a href=\"https://doi.org/10.48550/arXiv.2610.16625\">10.48550/arXiv.2610.16625</a>；<a href=\"https://arxiv.org/abs/2610.16625\">官方论文页面</a></li><li>阅读状态：未读</li><li>PDF：<a href=\"zotero://open-pdf/library/items/Z9DK5IFW\">打开关联 PDF</a></li></ul><h2>研究问题</h2><p>在已有布线结果上自动改善 FPGA 时序，同时控制代理操作的不可靠性和实现成本。</p><h2>核心方法</h2><ul><li>整体流程：LLM 编排层读取检查点证据并选择动作；确定性后端执行专家配方、验证候选，仅保留频率改善的结果；比较顺序、分支和知识库引导搜索。</li><li>LLM 的作用：解释时序证据、选择优化配方并组织搜索；与物理执行分离。</li><li>工具与反馈机制：Vivado 2025.1、RapidWright 2025.2.1-beta；检查点、时序、结构及确定性仿真验证反馈。</li></ul><h2>实验与结果</h2><ul><li>实验平台：16 个 FPGA 设计、7 个 LLM；单轮控制粒度实验及多轮搜索实验。</li><li>对比方法：专家配方、直接 EDA 操作、模型构造过程；拟合启发式、顺序、分支与知识库引导搜索。</li><li>指标：功能验证通过率、Fmax 改善、尝试次数与开销。</li><li>主要结果：摘要报告配方/直接操作/构造过程通过率为 98.2%/71.4%/17.9%；多轮顺序、分支、知识库策略平均改善为 10.5%/16.0%/20.3%。</li></ul><h2>贡献与局限</h2><ul><li>主要贡献：系统研究代理控制粒度的可靠性与时序收益，并提供确定性执行后端和专家配方体系。</li><li>局限及适用边界：功能验证基于有限输入的仿真，不构成一般形式等价证明；结论受动作库、设计分布及工具版本影响。</li></ul><h2>重点摘录</h2><p></p><h2>我的理解与疑问</h2><p></p><h2>核实依据与使用说明</h2><p>来源：所附 PDF 的 Abstract、工具流程与验证方法、实验与结论；未独立复现实验。</p><p>后续请在 Zotero 阅读器创建原生高亮/批注，再“添加到笔记”以保留原文定位；本次未生成虚构页码或批注。</p></div>",
+        "title": "论文阅读总结",
+        "fields": {},
+        "tags": []
+      }
+    ],
+    "collections": [
+      1
+    ],
+    "relations": [],
+    "attachments": [
+      {
+        "itemID": 13,
+        "itemTypeID": 3,
+        "dateAdded": "2026-11-13 09:30:42",
+        "dateModified": "2026-11-13 09:30:47",
+        "clientDateModified": "2026-11-13 09:40:51",
+        "libraryID": 1,
+        "key": "Z9DK5IFW",
+        "version": 0,
+        "clientVersion": 55,
+        "synced": 0,
+        "parentItemID": 12,
+        "linkMode": 0,
+        "contentType": "application/pdf",
+        "charsetID": null,
+        "path": "storage:LATCH.pdf",
+        "syncState": 0,
+        "storageModTime": null,
+        "storageHash": null,
+        "lastProcessedModificationTime": 1794561657,
+        "lastRead": 1794562851,
+        "fields": {
+          "title": "Full Text PDF",
+          "url": "https://arxiv.org/pdf/2610.16625"
+        },
+        "tags": [],
+        "annotations": [],
+        "available": true,
+        "sha256": "c62e813d5c3d0a830d579bb568b6676644c8a653d42b1c5e333494c08774cf7f",
+        "is_pdf": true,
+        "valid_pdf": true,
+        "pdf_metadata": {
+          "title": "LATCH: LLM-Assisted Timing Closure Harness for Post-Route FPGA Optimisation",
+          "authors": "Shu Gu; Matthew Youngman; Yuqin Zhao; Cristian Sestito; Ali Siddique; Ramesh Krishnamurthy; Danial Chitnis; Themis Prodromakis",
+          "year": "2026",
+          "doi": "",
+          "keywords": "",
+          "pages": 14
+        },
+        "confirmed_chinese": false
+      }
+    ],
+    "primary_key": "Z9DK5IFW",
+    "fingerprint": "696b512b17f5673c503400f301437903d346c117718e2f1f9ec2ff1e932d6b66"
+  },
+  "collection_metadata": [
+    {
+      "collectionID": 1,
+      "collectionName": "LLM-driven FPGA Design",
+      "parentCollectionID": null,
+      "clientDateModified": "2026-11-13 09:30:19",
+      "libraryID": 1,
+      "key": "Z2V9C8SW",
+      "version": 0,
+      "clientVersion": 1,
+      "synced": 0
+    }
+  ],
+  "copied_attachments": [
+    {
+      "key": "Z9DK5IFW",
+      "relative_path": "original.pdf",
+      "sha256": "c62e813d5c3d0a830d579bb568b6676644c8a653d42b1c5e333494c08774cf7f",
+      "is_pdf": true,
+      "role": "original"
+    }
+  ]
+}
