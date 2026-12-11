@@ -308,6 +308,27 @@ def read_document(pid:str,kind:str):
     path = folder(pid)/(kind+'.md')
     return {'content':path.read_text('utf-8') if path.exists() else (SUMMARY if kind=='summary' else '')}
 
+@app.get('/api/papers/{pid}/figures/{asset_path:path}')
+def paper_figure(pid:str,asset_path:str):
+    """Serve only this paper's figure tree, including resolved symlink checks."""
+    paper_row(pid)
+    if not asset_path or any(x in asset_path for x in ('\\', ':', '\x00')):
+        raise HTTPException(404,'图片不存在')
+    parts=asset_path.split('/')
+    if any(p in ('','..','.') for p in parts):
+        raise HTTPException(404,'图片不存在')
+    base=folder(pid).resolve()
+    figures=base/'figures'
+    path=(figures/asset_path).resolve()
+    if not path.is_relative_to(figures) or not path.is_relative_to(base) or not path.is_file():
+        raise HTTPException(404,'图片不存在')
+    media={'.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg',
+           '.webp':'image/webp','.gif':'image/gif'}.get(path.suffix.lower())
+    if not media: raise HTTPException(404,'图片格式不支持')
+    return FileResponse(path,media_type=media,headers={
+        'Content-Security-Policy':"sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:",
+        'X-Content-Type-Options':'nosniff','Cache-Control':'private, no-cache'})
+
 class DocumentInput(BaseModel):
     content:str=Field(max_length=2000000)
 

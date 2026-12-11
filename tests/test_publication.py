@@ -34,11 +34,14 @@ def test_public_snapshot_filters_wal_and_preserves_local_files(tmp_path):
         (folder / 'original.pdf').write_bytes(b'self-authored fixture bytes')
         (folder / 'notes.md').write_bytes(b'reviewed note\r\n')
         (folder / 'metadata.json').write_bytes(encoded({'source_root': 'D:/personal', 'title': 'public'}))
-        hashes = {f.name: digest(f.read_bytes()) for f in folder.iterdir()}
+        (folder / 'figures').mkdir()
+        (folder / 'figures/comparison.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding='utf-8')
+        hashes = {f.relative_to(folder).as_posix(): digest(f.read_bytes()) for f in folder.rglob('*') if f.is_file()}
         policy = {'papers': {approved: {'original_sha256': hashes['original.pdf'], 'reviewed_files': hashes}}}
         output = tmp_path / 'export'
         prepare(source, output, policy)
-        assert {f.name: digest(f.read_bytes()) for f in folder.iterdir()} == hashes
+        assert {f.relative_to(folder).as_posix(): digest(f.read_bytes()) for f in folder.rglob('*') if f.is_file()} == hashes
+        assert (output / 'data/library' / approved / 'figures/comparison.svg').read_bytes() == (folder / 'figures/comparison.svg').read_bytes()
         assert c.execute('SELECT count(*) FROM papers').fetchone()[0] == 2
         assert b'EXCLUDED_COPYRIGHT_TEXT' not in (output / 'data/library.db').read_bytes()
         with closing(sqlite3.connect(output / 'data/library.db')) as public:
@@ -65,3 +68,9 @@ def test_public_snapshot_filters_wal_and_preserves_local_files(tmp_path):
         policy['papers'][approved]['reviewed_files']['notes.md'] = digest((folder / 'notes.md').read_bytes())
         with pytest.raises(ValueError, match='Possible credential'):
             prepare(source, tmp_path / 'secret-refused', policy)
+        (folder / 'notes.md').write_text('reviewed note', encoding='utf-8')
+        (folder / 'figures/comparison.svg').write_text('<svg>api_key="sk-' + 'x' * 40 + '"</svg>', encoding='utf-8')
+        for name in ('notes.md', 'figures/comparison.svg'):
+            policy['papers'][approved]['reviewed_files'][name] = digest((folder / name).read_bytes())
+        with pytest.raises(ValueError, match='Possible credential'):
+            prepare(source, tmp_path / 'svg-secret-refused', policy)

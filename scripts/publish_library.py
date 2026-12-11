@@ -135,7 +135,7 @@ def prepare(source_root, output, policy):
             value = source.read_bytes()
             if digest(value) != expected:
                 raise ValueError(f'Unreviewed change: {pid}/{relative}')
-            if source.suffix in ('.json', '.md', '.txt'):
+            if source.suffix in ('.json', '.md', '.txt', '.svg'):
                 check_secret(value.decode('utf-8'), f'{pid}/{relative}')
                 if source.suffix == '.json':
                     parsed = json.loads(value)
@@ -191,6 +191,11 @@ def main():
         with tempfile.TemporaryDirectory(prefix='public-', dir=ROOT / 'tmp') as temp:
             output = Path(temp) / 'export'
             files = prepare(ROOT, output, policy)
+            # Remove obsolete PUBLIC entries from the index only. The personal
+            # library is never deleted when its approved publication set shrinks.
+            previous = json.loads(git('show', 'HEAD:' + MANIFEST))
+            for path in set(previous['files']) - set(files):
+                git('update-index', '--force-remove', '--', path)
             for path in [*files, MANIFEST]:
                 oid = git('hash-object', '-w', '--stdin', data=(output / path).read_bytes()).decode().strip()
                 git('update-index', '--add', '--cacheinfo', f'100644,{oid},{path}')
