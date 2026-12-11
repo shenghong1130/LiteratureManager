@@ -7,20 +7,34 @@
     "pdf2zh-next": "2.10.2",
     "babeldoc": "0.7.1"
   },
-  "created_at": "2026-12-03T09:06:18.609959+00:00",
+  "created_at": "2026-12-03T11:05:45.179148+00:00",
   "source_sha256": "7b408804f31d7338d21f5b2a1296df80d2b4d6f0049ebe69302fed871d7b9e6a",
   "pages": [
-    3
+    1,
+    2,
+    6
   ],
   "paragraph_ids": [],
-  "job_id": "124dd1a853b14124af84aab3ef36b26f",
-  "seconds": 94.89658641815186,
+  "job_id": "790e25c781da49ed9ce3c82162385c0b",
+  "seconds": 68.47510695457458,
   "mapping": [
     {
-      "source_page": 3,
-      "translated_start": 3,
-      "bilingual_original": 5,
-      "bilingual_translated": 6
+      "source_page": 1,
+      "translated_start": 1,
+      "bilingual_original": 1,
+      "bilingual_translated": 2
+    },
+    {
+      "source_page": 2,
+      "translated_start": 2,
+      "bilingual_original": 3,
+      "bilingual_translated": 4
+    },
+    {
+      "source_page": 6,
+      "translated_start": 6,
+      "bilingual_original": 11,
+      "bilingual_translated": 12
     }
   ],
   "pause_supported": false,

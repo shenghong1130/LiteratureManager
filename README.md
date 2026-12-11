@@ -8,19 +8,23 @@ LiteratureManager 是面向个人科研阅读的 Windows 本地 Web 应用，用
 
 ## 2. 系统界面
 
-以下为先前 v1.0.0 精简界面的真实截图，尚未展示本次连续阅读器的布局变更。本次 Windows 浏览器工具在 URL 识别环节中止控制，新的界面截图待实际浏览器验收后替换。截图使用自编验收文献，中文 PDF 为人工编写的对照样本，**不代表真实 API 翻译结果**。
+以下为当前界面的实际浏览器截图，使用获准公开的 PACT 原文及本机已有 PDF2ZH 译本；列表搜索限定为 PACT。总结依据原文整理，实验图重绘论文数据，不代表本项目复现实验。
 
 三栏工作台：左侧分类、中间文献列表、右侧阅读与笔记，支持调整栏宽和专注阅读。未选择文献时显示“请选择文献”，空文献库显示“导入文献”；底部说明栏已移除。
 
 ![三栏文献管理工作台](doc/验收截图/01-三栏主界面.jpg)
 
-PDF.js 原文阅读（下图为改进前的单页界面）：
+PDF.js 连续原文阅读：
 
 ![英文 PDF 阅读](doc/验收截图/02-英文PDF阅读.jpg)
 
-中文阅读与双语对照：人工导入的中文 PDF 按页同步；生成的译文使用页面及段落映射。
+中文阅读与双语对照：生成的译文使用页面及段落映射；无可靠映射的异页数附件可独立阅读。
 
 ![中文译文与双语对照](doc/验收截图/03-双语对照.jpg)
+
+总结支持表格、公式及可放大的 Mermaid 图，与阅读笔记共用渲染器：
+
+![Markdown 总结与架构图](doc/验收截图/04-Markdown笔记.jpg)
 
 ## 3. 主要功能模块
 
@@ -29,18 +33,18 @@ PDF.js 原文阅读（下图为改进前的单页界面）：
 | 文献管理 | 单个、批量、拖拽导入 PDF；提取和编辑元数据；重命名、删除、独立导出 | 已实现；哈希与 DOI 去重已测试 |
 | 多级目录管理 | 新建、重命名、移动、删除目录；同篇文献加入多个分类 | 已实现；循环关系拒绝，删除分类保留文献 |
 | 搜索与收藏 | 标题、作者、关键词、DOI 搜索；收藏、最近阅读、未分类及排序 | 已实现并测试 |
-| PDF 阅读 | 连续多页、附近页面懒渲染、文本选择、全文搜索、适应页面 / 宽度、自定义缩放、全屏；详情滚动、折叠及沉浸阅读 | 已实现并通过编译；本次改版浏览器验收待完成，旧版阅读器已验收 |
+| PDF 阅读 | 连续多页、附近页面懒渲染、文本选择、全文搜索、适应页面 / 宽度、自定义缩放、全屏；详情滚动、折叠及沉浸阅读 | 已实现；真实 PACT 连续画布、标题滚出、沉浸切换及 800–1440px 栏宽拖动通过浏览器检查 |
 | 中文翻译 | PDF2ZH：中文 / 双语 PDF；LLM：全文、指定页或段落，中文 PDF / Markdown / JSON；术语表；已有中文附件 | 双引擎代码已集成；真实验证结果见下方安装与验收说明 |
-| 双语对照 | 按原文页分组连续阅读；重排译文一对多页映射；PDF / 段落对照；PDF2ZH 交替双语 PDF | 新版映射单元测试通过；旧版真实 SECDA 中文显示与点击定位已验收，新版 UI 待验收 |
+| 双语对照 | 按原文页分组连续阅读；重排译文一对多页映射；PDF / 段落对照；PDF2ZH 交替双语 PDF | 映射单元测试通过；真实 PACT 双栏画布与当前连续阅读界面已在浏览器检查 |
 | 翻译任务管理 | 统一任务、进度、取消与错误；LLM 检查点和有限重试；PDF2ZH 官方事件与缓存 | LLM 支持暂停 / 继续；PDF2ZH 不支持暂停 / 断点恢复，重启后标为失败，须新建任务 |
-| 文献总结与阅读笔记 | 手工 Markdown 编辑、预览、自动保存；九项总结模板 | 已实现；AI 自动总结尚未开发 |
+| 文献总结与阅读笔记 | Markdown 编辑、自动保存；GFM 表格、Mermaid、KaTeX 公式、当前文献本地配图 | 已实现并通过浏览器渲染、安全与编辑检查；六篇现存论文已逐篇整理十二节中文总结，AI 自动总结接口仍未开发 |
 | AI 模型配置 | Ollama 模型与连接检测；PDF2ZH 独立解释器；OpenAI-compatible 地址、Key、术语和提示词 | LLM 默认本地 Ollama；PDF2ZH 默认 SiliconFlowFree，须明确允许发送文本；不自动切换付费服务 |
 | 数据备份与恢复 | SQLite 一致性快照、文件 ZIP、恢复校验、恢复前备份 | 已实现；迁移附件及无 PDF 条目的恢复已测试 |
 | Zotero 文献迁移 | 元数据、分类树、多分类、PDF、标签、笔记、批注归档、额外附件；Dry-run、增量、去重 | 已实现；真实库完成迁移，专项测试覆盖多级目录与增量场景；本库没有 PDF 数据库批注或确认的中文译本 |
 
-原有验收范围和截图说明见 [V1.0 测试报告](doc/V1.0测试报告.md)。迁移、翻译及阅读状态测试均与正式库隔离；阅读测试覆盖视图独立保存、重启、备份恢复和旧备份兼容。前端测试覆盖一对多页映射、未翻译页及滚动位置计算。协议夹具不代表真实模型译文，编译和接口测试也不代表本次新界面已通过浏览器验收。
+原有验收范围见 [V1.0 测试报告](doc/V1.0测试报告.md)。后端测试使用隔离数据库，覆盖迁移、翻译、阅读状态重启与备份恢复。浏览器测试使用已安装的 Edge，逐篇打开真实总结及配图，写入请求被拦截以保护个人阅读位置和总结；协议夹具不代表真实模型译文。
 
-本次自动检查：后端 **13 passed**（1 个依赖弃用提示），前端 **3 passed**；TypeScript 检查和生产构建通过。修改前备份中的 31 个既有文献、笔记及译本文件哈希全部不变，正式文献库仍为 8 篇、3 个分类。
+本次检查：后端 **15 passed**（1 个依赖弃用提示）、前端单元测试 **5 passed**、Edge 浏览器测试 **3 passed**，TypeScript 与生产构建通过。当前本机有六篇真实论文、57 页原文；总结含 **18 张 Mermaid 图与 1 张本地 SVG**，分别覆盖架构、方法流程和实验比较。实验数值均引用原文页码/表号，未运行论文复现实验；EventHDR-FPGA 结合分析依据实际源码，明确标记待实现建议。
 
 ## 4. 项目目录架构
 
@@ -59,6 +63,9 @@ LiteratureManager/
 │   │   └── backup.py               一致性备份和校验恢复
 │   └── frontend/
 │       ├── src/App.tsx              三栏界面、设置、笔记和任务操作
+│       ├── src/MarkdownPreview.tsx  总结与笔记的安全 Markdown / Mermaid / 数学渲染
+│       ├── src/markdownResources.ts 当前文献配图的相对路径校验
+│       ├── src/layoutGeometry.ts   三栏宽度边界计算
 │       ├── src/PdfViewer.tsx        连续 PDF / 双语阅读、附近画布渲染
 │       ├── src/readingState.ts      分文献、分视图阅读状态保存与退出刷新
 │       ├── src/readingGeometry.ts   页面映射与滚动位置计算
@@ -68,6 +75,9 @@ LiteratureManager/
 │       ├── scripts/copy-pdf-assets.mjs  复制离线 PDF.js 资源
 │       ├── package.json / package-lock.json
 │       ├── tests/reading.test.mjs   页面映射与滚动计算测试
+│       ├── tests/markdown-layout.test.mjs  配图路径与栏宽测试
+│       ├── tests/browser/          真实 Edge 文献、图表、布局与安全回归
+│       ├── playwright.config.ts    本机 Edge 浏览器测试配置
 │       └── vite.config.ts          开发代理与生产构建
 ├── config/
 │   ├── translation_prompt.txt      可编辑翻译提示词
@@ -123,6 +133,8 @@ data/library/<paper_id>/
 ├── metadata.json                   当前基础元数据、分类 ID 与阅读状态快照
 ├── summary.md                      手工文献总结
 ├── notes.md                        手工笔记及可读的 Zotero 笔记导入块
+├── figures/                        可选配图；Mermaid 可表达时不重复生成 SVG
+│   └── comparison.svg              按论文表格重绘的实验对比（如 PACT）
 ├── translations/
 │   ├── pdf2zh/
 │   │   ├── translated.pdf          保留版式的中文 PDF
@@ -141,6 +153,8 @@ data/library/<paper_id>/
 
 文件按需创建；新任务只替换同一引擎的完整结果，不覆盖原文、另一引擎或旧版中文附件。中文阅读中的译本选择器可切换文件；导出菜单分别列出各引擎输出。所有结果均为独立普通文件，不依赖程序才能打开。
 
+总结与笔记可用 `![说明](./figures/comparison.svg)` 引用本篇配图；后端仅提供本篇 `figures/` 内允许的图像类型，拒绝路径穿越和越界链接。Markdown 不执行原始 HTML，不加载外部图片；Mermaid 使用严格安全模式并以图像展示，公式关闭信任功能。长表格、公式在右栏内部横向滚动，详情共用一个纵向滚动区域。
+
 Zotero 中真实存在但暂无原文的条目只保存元数据、笔记和归档，数据库 `pages=0`，没有伪造的 `original.pdf`；界面显示“暂无 PDF 附件”，禁用原文翻译。源端补齐后再次迁移会补入同一 ID。无父级笔记等不适合挂到论文的源数据，若存在则保留在 `data/library/_zotero/<source_id>/unattached.json`。
 
 逻辑分类与文件存储分离：同篇文献加入多个分类，仅增加 `paper_folders` 关系，不复制原始 PDF。界面修改所属分类集合即可移动；删除分类只移除关系，文献仍可从“全部文献”找到。永久删除文献需要二次确认。
@@ -149,21 +163,20 @@ Zotero 中真实存在但暂无原文的条目只保存元数据、笔记和归�
 
 ### Public 仓库的数据同步
 
-GitHub 仓库保持 **Public**。公开库仅包含已核实许可的 **3 篇 FPGA 论文与 1 篇自编验收样本**，保留其原文、已有中文 / 双语 PDF、Markdown / JSON、元数据、笔记、分类、收藏和阅读状态。本机仍保留全部 **8 条记录与 7 份原文 PDF**，公开仓库不能代替完整个人备份。
+GitHub 仓库保持 **Public**。当前公开快照包含已核实许可的 **3 篇 FPGA 论文**及其已有译本、总结、配图、元数据、笔记和数据库关系。本机有 **6 条论文记录与 6 份原文 PDF**，另外三篇的附件、译文及总结只保留本地。用户此前已移除的验收样本不再列入当前公开快照；脚本只移除旧快照的 Git 索引项，不删除本地文献。公开仓库不能代替完整个人备份。
 
 | 公开文献 | 核查的原文版本 | 许可及使用条件 |
 |---|---|---|
 | SECDA-DSE | [arXiv:2606.11117v1](https://arxiv.org/abs/2606.11117v1) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)：署名、非商业、衍生内容同许可 |
 | LATCH | [arXiv:2610.16625v1](https://arxiv.org/abs/2610.16625v1) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)：署名并标明改动 |
 | PACT | [arXiv:2608.23602v2](https://arxiv.org/abs/2608.23602v2) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)：署名并标明改动 |
-| Reading Across Languages | 自编验收样本 | 已公开的自编测试材料；不属于真实研究发现，中文为人工对照样本 |
 
 完整标题、原作者、源链接、许可和原文 SHA256 位于 [公开许可清单](config/public_library.json)。**原始 PDF 未作改动**；真实论文的中文 PDF、双语 PDF、LLM Markdown / JSON 是机器翻译衍生内容，阅读笔记是摘要性整理，均不代表原作者校订或背书。各论文的译文及整理内容随原文许可分发，特别是 SECDA 衍生内容同样适用 CC BY-NC-SA 4.0；这些内容不因存放于源码仓库而改变许可。
 
 以下内容只留在本机，不公开其附件、译文、笔记、数据库全文或任务记录：
 
 - [FPGAgent](https://arxiv.org/abs/2608.23630)、[TimelyHLS](https://arxiv.org/abs/2507.17962)、[LAAFD](https://arxiv.org/abs/2602.06085)：当前 arXiv 页面仅列出[授权 arXiv 分发的非独占许可](https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html)，没有据此取得向 GitHub 再分发及翻译的授权。
-- [Reflex-HLS](https://doi.org/10.1145/3849869)：本机没有原始 PDF，暂未核实可公开再分发许可；相关笔记及源数据一并保留在本机。
+- [Reflex-HLS](https://doi.org/10.1145/3849869)：初次迁移时只有无 PDF 的条目，当前本地已无此记录；本次不重建或下载。
 
 **公开数据库与本机数据库分开生成。** 导出工具通过 SQLite 一致性快照读取已提交 WAL，重新建立仅含获准条目的数据库，过滤关联任务、段落、分类和迁移映射；不复制已删除记录的空闲页。公开 JSON 和任务选项去除本机绝对路径，笔记保留原字节。Git 里的 `data/library.db` 是公开快照，**工作区里的同名文件仍是完整个人数据库**；部分 JSON 也会因公开副本去除了路径而显示差异，这是预期现象，不能用 `git restore data/` 清理。原文与其他本机数据不被覆盖。
 
@@ -202,13 +215,13 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 
 ## 6. 系统技术架构
 
-前端使用 React 18、TypeScript、Vite 7、Ant Design 5、PDF.js 5 和 ReactMarkdown。后端使用 Python、FastAPI、SQLite、PyMuPDF 与 httpx。生产模式由 FastAPI 同时提供静态前端和 `/api`，无需独立数据库服务或 CDN。
+前端使用 React 18、TypeScript、Vite 7、Ant Design 5、PDF.js 5 和 ReactMarkdown；总结与笔记共用 GFM、remark-math、rehype-katex / KaTeX 与按需加载的 Mermaid，字体和脚本随构建本地提供。后端使用 Python、FastAPI、SQLite、PyMuPDF 与 httpx。生产模式由 FastAPI 同时提供静态前端和 `/api`，无需独立数据库服务或 CDN。
 
 ```mermaid
 flowchart LR
     U[浏览器三栏工作台] --> F[React + TypeScript + Ant Design]
     F --> R[PDF.js 阅读与文本搜索]
-    F --> M[Markdown 编辑与预览]
+    F --> M[Markdown / GFM / Mermaid / KaTeX]
     F -->|本机 HTTP /api| B[FastAPI]
     B --> DB[(SQLite 元数据 / 分类 / 阅读状态)]
     B --> FS[本地 PDF / Markdown / JSON 文件]
@@ -303,7 +316,7 @@ Key 不返回前端、不进入 Git 或备份。DPAPI 密钥不能直接迁移�
 
 双语对照将每张原文页与其中文页面组放在同一行，共用滚动位置。LLM 重排译文按 `translated_start` 至 `translated_end` 映射，不将原文附页重复列入中文栏；也可切换段落对照，点击段落定位原文。PDF2ZH 使用单页映射，另提供交替双语 PDF 的连续阅读选项卡。未翻译页明确提示；外部中文 PDF 页数不同且无可靠映射时不强制同步，可在中文翻译中独立阅读。
 
-**真实翻译实测（本机 CPU，2026-12-03）。** 以下为此前已完成的翻译与旧版阅读验证；新版连续阅读尚待浏览器验收。
+**真实翻译实测（本机 CPU，2026-12-03）。** 以下保留此前的翻译验收记录；本次仅检查已有译本的阅读显示，没有重新调用模型生成翻译。
 
 | 测试 | 实际结果与耗时 |
 |---|---|
@@ -330,6 +343,8 @@ cd app/frontend
 npm.cmd exec tsc -- -b
 npm.cmd run build
 npm.cmd test
+# 需先启动本地服务；使用已安装的 Microsoft Edge
+npm.cmd run test:browser
 ```
 
 设置页也支持在线备份和 ZIP 恢复。备份包含文献、扩展附件、数据库、笔记、两引擎译本及应用 JSON 缓存，不包含依赖、密钥、Ollama 权重或外部 PDF2ZH 缓存。外部缓存丢失可重新生成，已导出的译本不受影响。开发模式可分别启动 `python -m uvicorn app.backend.main:app --host 127.0.0.1 --port 8000 --reload`（使用项目 Python）和前端 `npm.cmd run dev`；Vite 代理 `/api`。API 文档位于 `/docs`。PDF.js 字体、CMap、WASM 在生产构建时复制到本地。
@@ -369,7 +384,7 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 
 正式迁移复制后逐项校验源与目标 SHA256、元数据 / 原始笔记归档、分类关系及笔记块唯一性，并自动再次预检查。中断后可重新执行；不要手动删除 `zotero_mappings` 或源归档。迁移前 ZIP 位于 `data/backups/`，包含数据库和文件，支持恢复映射。
 
-本机实际迁移 **7 篇文献、1 个 `LLM-driven FPGA Design` 分类、6 个 PDF、7 篇阅读笔记、14 次标签关联（8 个不同标签）**。Reflex-HLS、SECDA-DSE、LATCH、PACT、FPGAgent、LAAFD、TimelyHLS 均按实际条目迁移；Reflex-HLS 的数据库标题为 *Constraint-aware HLS optimization via LLM-based multi-role agent with iterative reflexion*，没有 PDF 附件记录。已登记附件的缺失文件数为 0，确认的中文译本和 PDF 数据库批注均为 0。6 个 PDF 的源与目标 SHA256 全部一致，源数据库迁移前后哈希未变；再次预检查新增文献、新增分类、待更新条目均为 0。原有自编验收文献及两级目录保留，与真实文献无 DOI / 哈希冲突。重启后的浏览器实际查看了分类、LAAFD 原文、Reflex-HLS 无附件提示及中文笔记预览。
+初次迁移验收记录：**7 篇文献、1 个 `LLM-driven FPGA Design` 分类、6 个 PDF、7 篇阅读笔记、14 次标签关联（8 个不同标签）**。Reflex-HLS、SECDA-DSE、LATCH、PACT、FPGAgent、LAAFD、TimelyHLS 均按实际条目迁移；Reflex-HLS 的数据库标题为 *Constraint-aware HLS optimization via LLM-based multi-role agent with iterative reflexion*，没有 PDF 附件记录。已登记附件的缺失文件数为 0，确认的中文译本和 PDF 数据库批注均为 0。6 个 PDF 的源与目标 SHA256 全部一致，源数据库迁移前后哈希未变；再次预检查新增文献、新增分类、待更新条目均为 0。初次验收时的自编文献与真实文献无 DOI / 哈希冲突。重启后的浏览器实际查看了分类、LAAFD 原文、Reflex-HLS 无附件提示及中文笔记预览。当前库以本次扫描的六篇真实 PDF 为准；不恢复用户已移除的条目。
 
 ## 9. 当前局限性
 
